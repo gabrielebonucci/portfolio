@@ -11,12 +11,19 @@ export const siteConfig = {
   email: "g.bonucci99@gmail.com",
   phone: "+39 366 147 3344",
   phoneHref: "tel:+393661473344",
+  whatsappNumber: "393661473344",
   cvUrl: "/cv.pdf",
   github: "https://github.com/gabrielebonucci",
   linkedin: "https://linkedin.com/in/gabriele-bonucci-5334201b1",
   instagram: "https://www.instagram.com/unbugalgiorno/",
   instagramHandle: "@unbugalgiorno",
 } as const
+
+// Link "click to chat": opens WhatsApp with an optional pre-filled message
+export function whatsappUrl(text?: string): string {
+  const base = `https://wa.me/${siteConfig.whatsappNumber}`
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base
+}
 
 export const socialLinks = [
   { label: "GitHub", href: siteConfig.github, handle: "@gabrielebonucci", icon: "Github" as const },
