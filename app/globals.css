@@ -74,7 +74,9 @@ body::after {
 .kinetic-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* Room for the glyph bottoms inside the mask, given back with the negative margin */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.12em;
 }
 .kinetic-line > span {
   display: block;
@@ -113,8 +115,9 @@ body::after {
   transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 300ms ease-out;
 }
+/* While the visitor types, the phone stands still and flat */
 .phone-still .phone-sway {
-  animation-play-state: paused;
+  animation: none;
 }
 
 /* Typing dots in the demo chat */

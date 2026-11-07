@@ -43,7 +43,7 @@ export function Footer() {
       {/* Giant name: sized in vw so it always fits the width */}
       <p
         aria-hidden="true"
-        className="mt-10 whitespace-nowrap px-2 text-center text-[13.4vw] font-extrabold leading-[0.8] tracking-[-0.06em] select-none sm:px-4"
+        className="mt-10 whitespace-nowrap px-2 text-center text-[12.6vw] font-extrabold leading-[0.8] tracking-[-0.06em] select-none sm:px-4"
         style={{ marginBottom: "-0.12em" }}
       >
         gabriele bonucci

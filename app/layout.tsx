@@ -72,9 +72,12 @@ export default function RootLayout({
   return (
     <html lang="it" className={`${title.variable} ${spaceMono.variable}`}>
       <body className="font-sans antialiased">
-        <Header />
-        {children}
-        <Footer />
+        {/* The phone's lamp is wider than a small screen: clip it so the page never scrolls sideways */}
+        <div className="overflow-x-clip">
+          <Header />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   )
