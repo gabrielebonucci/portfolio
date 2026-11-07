@@ -9,16 +9,45 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"
 const CV_SIZE = 62422 // ai-job-search/cv/main_portfolio_generale.pdf
 const SITE_DOMAIN = "https://www.gabrielebonucci.com"
+const WHATSAPP = "https://wa.me/393661473344"
+
+// Copied from lib/works.ts and lib/services.ts (an .mjs script can't import TS)
+const WORKS = {
+  "cruscotto-post-vendita": "Cruscotto Post-vendita",
+  "prenota-calcetto": "Prenota Calcetto",
+  "barton-ai": "Barton AI",
+  "web-hospitality": "Web Hospitality",
+  "gestionale-prenotazioni": "Gestionale prenotazioni",
+  "web-beauty": "Web Beauty",
+  "trankiliti-fc": "Trankiliti FC",
+}
+const AGENCY = ["web-hospitality", "gestionale-prenotazioni", "web-beauty"]
+const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 
 const REQUIRED = {
-  "/": ["GraphxStudio", "Barton AI", "Gestionale prenotazioni", "Web Hospitality", "Web Beauty", "Scarica il CV", "@unbugalgiorno", "Trankiliti FC"],
-  "/projects": ["Barton AI", "Gestionale prenotazioni", "Web Hospitality", "Web Beauty", "Trankiliti FC", "Boolflix"],
-  "/introduction": ["GraphxStudio", "AgriEuro", "Very Important Web", "Boolean", "ITS Umbria Academy", "Inglese"],
+  "/": ["Il lavoro ripetitivo lo fa l'AI.", "Scrivimi su WhatsApp", "Prova la demo", "Bar Gelsomino", "Assistente WhatsApp", "Automazioni", "Prenota Calcetto", "Cruscotto Post-vendita", "gabriele bonucci"],
+  "/servizi/assistente-whatsapp": ["Bar Gelsomino", "Il resto lo decidiamo insieme", "Parliamone su WhatsApp", "non scrivere dati personali"],
+  "/servizi/automazioni": ["Cruscotto Post-vendita", "Parliamone su WhatsApp"],
+  "/servizi/prenota-calcetto": ["in prova con il primo centro sportivo", "Parliamone su WhatsApp"],
+  "/lavori": Object.values(WORKS),
+  ...Object.fromEntries(
+    Object.entries(WORKS).map(([slug, title]) => [
+      `/lavori/${slug}`,
+      [title, ...(AGENCY.includes(slug) ? [AGENCY_LABEL] : []), ...(slug === "cruscotto-post-vendita" ? ["settore automotive"] : [])],
+    ]),
+  ),
+  "/chi-sono": ["GraphxStudio", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Claude Code"],
+  "/privacy": ["Groq", "Netlify"],
 }
-const FORBIDDEN = ["whatsapp", "francese", "spagnolo", "french", "spanish", "ai automation specialist", "full stack web developer &", "terminal://", "gb lab", "workbench", "cursor-glow", "scanlines", "15 minuti", "15 minutes", "booking.com"]
-const RAW_KEY = /\b(nav|hero|projects|intro|footer|home|exp)\.[a-z0-9-]+(\.[a-z0-9-]+)+\b/
+const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key"]
 const PRIVATE_REPO = /github\.com\/gabrielebonucci\/(barton-ai-platform|gestionale-prenotazioni-agriturismo|gestione-prenotazioni)\b/
-const REDIRECTS = ["/blog", "/blog/boolflix-tmdb-react-search", "/workbench"]
+const REDIRECTS = {
+  "/projects": "/lavori",
+  "/introduction": "/chi-sono",
+  "/blog": "/",
+  "/blog/boolflix-tmdb-react-search": "/",
+  "/workbench": "/",
+}
 
 const results = []
 const check = (name, ok, detail = "") => results.push({ name, ok, detail })
@@ -29,6 +58,7 @@ function visibleText(html) {
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
 }
@@ -46,19 +76,12 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-// Static: IT and EN dictionaries must have the same keys
-function i18nKeys(source, lang) {
-  const start = source.indexOf(`  ${lang}: {`)
-  if (start === -1) return null
-  const end = source.indexOf("\n  },", start)
-  return new Set([...source.slice(start, end).matchAll(/^\s+"([^"]+)":/gm)].map((m) => m[1]))
-}
-{
-  const src = fs.readFileSync(path.join(root, "lib/i18n.tsx"), "utf8")
-  const it = i18nKeys(src, "it")
-  const en = i18nKeys(src, "en")
-  const missing = it && en ? [...[...en].filter((k) => !it.has(k)).map((k) => `it:${k}`), ...[...it].filter((k) => !en.has(k)).map((k) => `en:${k}`)] : ["dictionary not found"]
-  check("i18n keys paired", missing.length === 0, missing.slice(0, 10).join(", "))
+function filesUnder(dir, exts) {
+  const abs = path.join(root, dir)
+  if (!fs.existsSync(abs)) return []
+  return fs.readdirSync(abs, { recursive: true, withFileTypes: true })
+    .filter((d) => d.isFile() && exts.some((e) => d.name.endsWith(e)))
+    .map((d) => path.join(d.parentPath ?? d.path, d.name))
 }
 
 // Static: colour contrast from globals.css
@@ -66,11 +89,10 @@ function i18nKeys(source, lang) {
   const css = fs.readFileSync(path.join(root, "app/globals.css"), "utf8")
   const v = (name) => css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1]
   const pairs = [
-    ["white on band-violet", "#ffffff", v("band-violet")],
-    ["ink on band-orange", v("ink"), v("band-orange")],
-    ["ink on band-lime", v("ink"), v("band-lime")],
-    ["ink on band-pink", v("ink"), v("band-pink")],
-    ["ink-muted on paper", v("ink-muted"), v("paper")],
+    ["fg on blue", v("fg"), v("blue")],
+    ["fg-soft on blue", v("fg-soft"), v("blue")],
+    ["fg on deep", v("fg"), v("deep")],
+    ["blue on fg (buttons)", v("blue"), v("fg")],
   ]
   for (const [name, fg, bg] of pairs) {
     if (!fg || !bg) check(`contrast ${name}`, false, "colour variable missing in globals.css")
@@ -81,14 +103,24 @@ function i18nKeys(source, lang) {
   }
 }
 
-// Static: text on colour bands must keep full opacity (white at 80% on violet drops below 4.5:1)
+// Static: text colours never faded with an alpha (white at 70% on blue drops below 4.5:1)
 {
-  const bands = fs.readFileSync(path.join(root, "components/project-bands.tsx"), "utf8")
-  const faded = bands.match(/\bopacity-\d+/g) ?? []
-  check("band text has full opacity", faded.length === 0, faded.join(", "))
+  const faded = []
+  for (const file of [...filesUnder("app", [".tsx"]), ...filesUnder("components", [".tsx"])]) {
+    const m = fs.readFileSync(file, "utf8").match(/\btext-(white|fg|fg-soft)\/\d+/g)
+    if (m) faded.push(`${path.relative(root, file)}: ${m.join(", ")}`)
+  }
+  check("no faded text colours", faded.length === 0, faded.join("; "))
 }
 
-// Live: pages, redirects, CV
+// Static: old site leftovers
+check("lib/i18n.tsx removed", !fs.existsSync(path.join(root, "lib/i18n.tsx")))
+{
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
+  check("no @vercel/analytics", !pkg.dependencies?.["@vercel/analytics"] && !pkg.devDependencies?.["@vercel/analytics"])
+}
+
+// Live: pages, redirects, sitemap, CV, demo guard
 async function live() {
   for (const [route, needles] of Object.entries(REQUIRED)) {
     let html
@@ -102,21 +134,21 @@ async function live() {
     }
     const text = visibleText(html)
     for (const n of needles) check(`${route} contains "${n}"`, text.includes(n))
+    check(`${route} links to WhatsApp`, html.includes(WHATSAPP))
     const lower = html.toLowerCase()
     for (const f of FORBIDDEN) check(`${route} has no "${f}"`, !lower.includes(f))
-    const raw = text.match(RAW_KEY)
-    check(`${route} no raw i18n keys`, !raw, raw?.[0] ?? "")
     const priv = html.match(PRIVATE_REPO)
     check(`${route} no links to private repos`, !priv, priv?.[0] ?? "")
   }
 
-  for (const route of REDIRECTS) {
+  for (const [route, target] of Object.entries(REDIRECTS)) {
     try {
       const res = await fetch(BASE_URL + route, { redirect: "manual" })
       const loc = res.headers.get("location") ?? ""
-      check(`${route} redirects to /`, [307, 308].includes(res.status) && /^(https?:\/\/[^/]+)?\/$/.test(loc), `${res.status} ${loc}`)
+      const ok = [301, 307, 308].includes(res.status) && new URL(loc, BASE_URL).pathname === target
+      check(`${route} redirects to ${target}`, ok, `${res.status} ${loc}`)
     } catch (e) {
-      check(`${route} redirects to /`, false, e.message)
+      check(`${route} redirects to ${target}`, false, e.message)
     }
   }
 
@@ -125,8 +157,11 @@ async function live() {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
     const wrong = locs.filter((u) => !u.startsWith(SITE_DOMAIN))
     check("sitemap uses the custom domain", locs.length > 0 && wrong.length === 0, wrong[0] ?? "no <loc>")
+    const paths = locs.map((u) => u.slice(SITE_DOMAIN.length) || "/")
+    const missing = Object.keys(REQUIRED).filter((r) => !paths.includes(r))
+    check("sitemap lists every page", missing.length === 0, missing.join(", "))
   } catch (e) {
-    check("sitemap uses the custom domain", false, e.message)
+    check("sitemap", false, e.message)
   }
 
   try {
@@ -136,6 +171,20 @@ async function live() {
     check("cv.pdf is the new CV", res.status === 200 && size === CV_SIZE && local === CV_SIZE, `served ${size}, local ${local}, expected ${CV_SIZE}`)
   } catch (e) {
     check("cv.pdf is the new CV", false, e.message)
+  }
+
+  // Too many messages must be refused before any call to Groq
+  try {
+    const messages = Array.from({ length: 7 }, () => ({ role: "user", content: "ciao" }))
+    const res = await fetch(BASE_URL + "/api/demo", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages }),
+    })
+    const body = await res.json().catch(() => ({}))
+    check("demo refuses a 7th message", res.status === 400 && body.error === "too-many", `${res.status} ${JSON.stringify(body)}`)
+  } catch (e) {
+    check("demo refuses a 7th message", false, e.message)
   }
 }
 
