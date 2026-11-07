@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Dynamic route folders like app/servizi/[slug] were skipped by automatic source detection */
+@source "../app";
 
 /* One colour only: electric blue everywhere, white text, a deep blue for the phone and thumbnails */
 :root {
