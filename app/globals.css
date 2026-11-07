@@ -1,126 +1,148 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-/* Palette: paper and ink, plus one strong colour per main project */
+/* One colour only: electric blue everywhere, white text, a deep blue for the phone and thumbnails */
 :root {
-  --paper: #fbfaf7;
-  --ink: #111014;
-  --ink-soft: #3b3842;
-  --ink-muted: #55525c;
-  --line: #e4e1da;
-  --band-violet: #6b3cff;
-  --band-orange: #ff6a1a;
-  --band-lime: #c6f432;
-  --band-pink: #ff7eb6;
-
-  /* shadcn tokens used by components/ui */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: #ffffff;
-  --card-foreground: var(--ink);
-  --popover: #ffffff;
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: #f1efea;
-  --secondary-foreground: var(--ink);
-  --muted: #f1efea;
-  --muted-foreground: var(--ink-muted);
-  --accent: #f1efea;
-  --accent-foreground: var(--ink);
-  --destructive: #c62828;
-  --destructive-foreground: #ffffff;
-  --border: var(--line);
-  --input: var(--line);
-  --ring: var(--ink);
-  --radius: 0.5rem;
+  --blue: #2f3cff;
+  --fg: #ffffff;
+  --fg-soft: #e3e5ff;
+  --deep: #0b0f55;
 }
 
 @theme inline {
-  --font-sans: var(--font-instrument), system-ui, sans-serif;
-  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-muted: var(--ink-muted);
-  --color-line: var(--line);
-  --color-band-violet: var(--band-violet);
-  --color-band-orange: var(--band-orange);
-  --color-band-lime: var(--band-lime);
-  --color-band-pink: var(--band-pink);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-display), system-ui, sans-serif;
+  --font-display: var(--font-title), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --color-blue: var(--blue);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-deep: var(--deep);
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   html {
     scroll-behavior: smooth;
+    background: var(--blue);
   }
   body {
-    @apply bg-background text-foreground;
+    background: var(--blue);
+    color: var(--fg);
   }
+  * {
+    border-color: var(--fg);
+  }
+}
+
+/* Grain over the whole site */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
 
-/* On coloured bands the outline follows the text colour */
-.band :focus-visible {
-  outline-color: currentColor;
-}
-
 ::selection {
-  background: var(--band-lime);
-  color: var(--ink);
+  background: var(--fg);
+  color: var(--blue);
 }
 
-/* The only entrance animation on the site: the home hero */
-@keyframes hero-in {
+/* Labels, menu, numbers, dates */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Hero title: each line rises once from behind a mask */
+@keyframes rise {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(105%);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
+.kinetic-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.kinetic-line > span {
+  display: block;
+  animation: rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
 
-.hero-in {
-  animation: hero-in 500ms ease-out both;
+/* Services marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 3D phone: slow sway; on desktop the tilt follows the mouse through --tilt-x / --tilt-y */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotateY(-22deg) rotateX(8deg);
+  }
+  50% {
+    transform: rotateY(-8deg) rotateX(4deg) translateY(-10px);
+  }
+}
+.phone-sway {
+  animation: sway 8s ease-in-out infinite;
+}
+.phone-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 300ms ease-out;
+}
+.phone-still .phone-sway {
+  animation-play-state: paused;
+}
+
+/* Typing dots in the demo chat */
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: dot 1.2s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .hero-in {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .phone-tilt {
+    transform: none !important;
   }
 }

@@ -1,18 +1,21 @@
-import Link from 'next/link'
+import Link from "next/link"
+import { WhatsAppButton } from "@/components/site/whatsapp-button"
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 sm:px-8">
-      <p className="font-display text-[clamp(5rem,20vw,10rem)] leading-none text-ink">404</p>
-      <h1 className="mt-4 text-2xl font-semibold text-ink">Questa pagina non esiste.</h1>
-      <p className="mt-2 text-ink-soft" lang="en">This page doesn&apos;t exist.</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/" className="rounded-md bg-ink px-5 py-3 text-sm font-semibold text-paper">
+    <main className="mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-4 sm:px-8">
+      <p className="mono">Errore 404</p>
+      <h1 className="mt-4 text-[clamp(3rem,10vw,7rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+        Questa pagina non esiste.
+      </h1>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center rounded-full border-2 border-fg px-6 py-3 font-semibold"
+        >
           Torna alla home
         </Link>
-        <Link href="/projects" className="rounded-md border border-ink px-5 py-3 text-sm font-semibold text-ink">
-          Vedi i progetti
-        </Link>
+        <WhatsAppButton />
       </div>
     </main>
   )

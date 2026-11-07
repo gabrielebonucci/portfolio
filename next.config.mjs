@@ -10,9 +10,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Blog and workbench were removed in the October 2026 redesign
+  // Blog and workbench were removed in October 2026; /projects and /introduction renamed in November 2026
   async redirects() {
     return [
+      { source: "/projects", destination: "/lavori", permanent: true },
+      { source: "/introduction", destination: "/chi-sono", permanent: true },
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:slug*", destination: "/", permanent: true },
       { source: "/workbench", destination: "/", permanent: true },

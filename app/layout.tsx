@@ -1,23 +1,22 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Anton, Instrument_Sans } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { LanguageProvider } from "@/lib/i18n"
+import { Bricolage_Grotesque, Space_Mono } from "next/font/google"
+import { Header } from "@/components/site/header"
+import { Footer } from "@/components/site/footer"
 import { siteConfig } from "@/lib/site-config"
 
 import "./globals.css"
 
-// Display face for headlines, sans for everything else
-const anton = Anton({
+// One family for all text (titles very heavy and tight), a monospace for labels and numbers
+const title = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
+  variable: "--font-title",
   display: "swap",
 })
-const instrumentSans = Instrument_Sans({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-instrument",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 })
 
@@ -29,19 +28,15 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "Web Developer",
-    "React",
-    "JavaScript",
-    "WordPress",
-    "Claude Code",
+    "assistente WhatsApp",
+    "automazioni AI",
+    "prenotazioni online",
     "Gabriele Bonucci",
     "Spoleto",
     "Umbria",
   ],
-  authors: [{ name: siteConfig.name, url: siteConfig.github }],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  publisher: siteConfig.name,
-  generator: "Next.js",
   openGraph: {
     type: "website",
     locale: "it_IT",
@@ -49,14 +44,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.shortName,
-    images: [
-      {
-        url: "/developer-portrait.jpg",
-        width: 800,
-        height: 800,
-        alt: siteConfig.title,
-      },
-    ],
+    images: [{ url: "/developer-portrait.jpg", width: 800, height: 800, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
@@ -64,31 +52,12 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: ["/developer-portrait.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
+      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
     apple: "/apple-icon.png",
   },
@@ -101,10 +70,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="it" suppressHydrationWarning className={`${anton.variable} ${instrumentSans.variable}`}>
-      <body className="bg-paper text-ink font-sans antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
-        <Analytics />
+    <html lang="it" className={`${title.variable} ${spaceMono.variable}`}>
+      <body className="font-sans antialiased">
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   )

@@ -7,7 +7,7 @@ export function generateWebsiteStructuredData(url: string) {
     name: siteConfig.name,
     description: siteConfig.description,
     url,
-    inLanguage: ['it', 'en'],
+    inLanguage: 'it',
     author: {
       '@type': 'Person',
       name: siteConfig.name,
@@ -25,6 +25,7 @@ export function generatePersonStructuredData() {
     image: `${siteConfig.url}/developer-portrait.jpg`,
     sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.instagram],
     jobTitle: siteConfig.role,
+    description: siteConfig.description,
     email: siteConfig.email,
     address: {
       '@type': 'PostalAddress',

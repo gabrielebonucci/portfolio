@@ -1,9 +1,8 @@
 export const siteConfig = {
   name: "Gabriele Bonucci",
   shortName: "Gabriele Bonucci",
-  title: "Gabriele Bonucci, Web Developer",
-  description:
-    "Junior Web Developer da GraphxStudio. Costruisco siti e applicazioni web in React e JavaScript e sviluppo ogni giorno con Claude Code.",
+  title: "Gabriele Bonucci, assistenti AI e automazioni",
+  description: "Assistenti WhatsApp, automazioni e prenotazioni per piccole attività in Umbria.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.gabrielebonucci.com",
   location: "Spoleto, Umbria",
   role: "Junior Web Developer",
