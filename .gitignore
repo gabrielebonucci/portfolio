@@ -31,3 +31,6 @@ next-env.d.ts
 # brainstorm / agent scratch
 .superpowers/
 .playwright-mcp/
+
+# netlify
+.netlify

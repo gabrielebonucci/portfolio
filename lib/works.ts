@@ -45,6 +45,7 @@ export const works: Work[] = [
     line: "Prenotazioni dei campi per il gestore, in prova con il primo centro sportivo.",
     year: "2026",
     kind: "own",
+    image: { src: "/lavori/prenota-calcetto.jpg", alt: "Prenota Calcetto con dati di esempio: a sinistra gli orari liberi per il giocatore, a destra la serata del gestore con chi ha pagato" },
     problem:
       "I gestori dei campi da calcetto prendono le prenotazioni su WhatsApp: messaggi a tutte le ore, disdette all'ultimo minuto e quote dei giocatori da rincorrere.",
     did: "Un'app web. Il giocatore apre il link del centro, sceglie giorno e ora ed entra con Google; paga al campo, come sempre. Il gestore vede le prenotazioni del giorno, segna i pagamenti e gestisce gruppi fissi e chiusure, con regole che decide lui. È in prova con il primo centro sportivo.",

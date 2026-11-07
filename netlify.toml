@@ -1,7 +1,13 @@
-# Netlify applies its Next.js adapter automatically: /api/demo becomes a server function.
+# Next.js runtime (OpenNext adapter): pages and /api/demo become Netlify functions.
+# Declared explicitly because a site created through the API skipped auto-detection
+# (first deploy uploaded the raw .next folder and every page was 404). Not pinned:
+# Netlify keeps it up to date.
 [build]
   command = "npm run build"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

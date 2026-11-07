@@ -35,15 +35,9 @@ test("works in order, agency works have no image", () => {
   for (const w of works.filter((w) => w.kind === "agency")) expect(w.image).toBeUndefined()
 })
 
-// Prenota Calcetto: waiting for Gabriele (the app reads a real Supabase project; screenshot needs his ok)
-const SCREENSHOT_PENDING = ["prenota-calcetto"]
-
 test("own works have a screenshot", () => {
-  for (const w of works.filter((w) => w.kind === "own" && !SCREENSHOT_PENDING.includes(w.slug))) {
-    expect(w.image, w.slug).toBeDefined()
-  }
+  for (const w of works.filter((w) => w.kind === "own")) expect(w.image, w.slug).toBeDefined()
 })
-test.todo("prenota-calcetto has a screenshot")
 
 test("images exist", () => {
   for (const w of works) {
