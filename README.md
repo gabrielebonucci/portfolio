@@ -1,83 +1,50 @@
-# EinCode
+# gabrielebonucci.com
 
-A modern, minimal code editor / playground built with Next.js, React and Radix UI.
+Sito di Gabriele Bonucci: servizi AI per piccole attività (assistente WhatsApp, automazioni, Prenota Calcetto), lavori e "Chi sono". Solo italiano.
 
-Version: `0.1.1`
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Ospitato su Netlify.
 
-## What the project does
+## Avvio in locale
 
-Code Forge is a lightweight, opinionated editor UI and playground intended for experimenting with editor-like components and small developer tools. It demonstrates a modern stack including Next.js 16, React 19, TypeScript, Tailwind CSS and Radix UI primitives.
+```bash
+npm install
+npm run dev
+```
 
-### Why this is useful
+Il sito si apre su http://localhost:3000.
 
-- Fast developer playground to prototype editor UX and integrations.
-- Collection of reusable UI components (see `components/`).
-- Up-to-date with Next.js 16 and React 19 modern patterns (app router, server components).
+Per far rispondere la demo del Bar Gelsomino serve una chiave gratuita di [Groq](https://console.groq.com). Copia `.env.example` in `.env.local` e incolla la chiave dopo `GROQ_API_KEY=`. Senza chiave la demo mostra "Demo esaurita per oggi" e il resto del sito funziona lo stesso.
 
-#### Key features
+## Controlli
 
-- App shell and layout in `app/`
-- Reusable UI primitives under `components/` (cursor glow, header, footer, workbench, etc.)
-- Styling with Tailwind CSS and global styles in `styles/` and `app/globals.css`
-- TypeScript-first codebase
+```bash
+npm test            # test automatici (Vitest): dati, limiti della demo, route /api/demo
+npm run typecheck   # TypeScript
+npm run build && npm start
+npm run check       # in un altro terminale: pagine, testi vietati, redirect, contrasto, CV
+```
 
-##### Getting started
+`npm run check` controlla il sito avviato su `BASE_URL` (predefinito http://localhost:3000). Per controllare il sito online: `BASE_URL=https://www.gabrielebonucci.com npm run check`.
 
-Prerequisites
+## Dove sono le cose
 
-- Node.js 18 or newer
-- pnpm (recommended) — install from <https://pnpm.io/>
+- `lib/services.ts`: i tre servizi (testi, passaggi, domande frequenti).
+- `lib/works.ts`: i lavori. **Per aggiungere un lavoro basta aggiungere un elemento all'array**: elenco, pagina e sitemap si aggiornano da soli. Gli screenshot vanno in `public/lavori/`. Se aggiungi un lavoro, aggiungilo anche a `WORKS` in `scripts/check-site.mjs`.
+- `lib/about.ts`: la pagina "Chi sono".
+- `lib/demo/`: la demo dell'assistente. Ci sono le informazioni del bar inventato, i limiti (6 messaggi a conversazione, 300 caratteri, 12 al giorno per browser, 20 richieste all'ora per IP) e la chiamata a Groq.
+- `app/api/demo/route.ts`: la funzione server che parla con Groq. La chiave resta sul server.
+- `app/globals.css`: colori (un solo blu), grana, animazioni. Con "riduci movimento" attivo tutto resta fermo.
 
-Quick start
+## Pubblicazione (Netlify)
 
-\`\`\`bash
-# install dependencies
-pnpm install
+`netlify.toml` contiene già il comando di build. Su Netlify va impostata la variabile d'ambiente `GROQ_API_KEY`. L'account Groq deve restare sul piano gratuito, senza carta collegata: così la demo non può costare niente.
 
-# run development server
-pnpm dev
-\`\`\`
+## Regole sui testi
 
-Available scripts
+- Niente prezzi e niente Partita IVA.
+- I lavori in PHP/Laravel/Node sono "sviluppati con Claude Code".
+- Prenota Calcetto è "in prova con il primo centro sportivo".
+- Il Cruscotto Post-vendita è una "demo per un'azienda del settore automotive", senza nominare l'azienda.
+- I lavori fatti in agenzia si raccontano solo a parole.
 
-- `pnpm dev` — runs `next dev` (development server)
-- `pnpm build` — runs `next build` (production build)
-- `pnpm start` — runs `next start` (serve built app)
-- `pnpm lint` — run `eslint .`
-
-Building for production
-
-\`\`\`bash
-pnpm build
-pnpm start
-\`\`\`
-
-Project layout (high level)
-
-- `app/` — Next.js App Router pages and layout
-- `components/` — UI components and small feature pieces
-- `lib/` — utilities and helpers
-- `public/` — static assets
-- `styles/` — global styles and Tailwind CSS entry
-
-Where to get help
-
-- Create an issue: <https://github.com/ehsanghaffar/code-forge/issues>
-- For quick questions, open a discussion or file a concise issue with reproduction steps.
-
-Who maintains this project
-
-- Maintainer: Ehsan Ghaffar — listed as the package author.
-
-Contributing
-
-Contributions are welcome. Open an issue to discuss larger changes, or send a pull request with a focused, well-documented change. Keep changes small and include a description and screenshots (if UI-related).
-
-Notes and next steps
-
-- Consider adding a `CONTRIBUTING.md` and CI badges for build/lint status.
-- If you want, I can add a basic `CONTRIBUTING.md` and a PR template next.
-
----
-
-If anything in this README should be adjusted (more examples, extra badges, or internal docs links), tell me which parts you want expanded and I'll update it.
+`npm run check` blocca le parole vietate.
