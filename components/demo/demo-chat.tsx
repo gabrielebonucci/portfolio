@@ -64,6 +64,8 @@ export function DemoChat() {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })) }),
+        // The server gives up on Groq after 10 s; this covers a stalled network or function
+        signal: AbortSignal.timeout(15_000),
       })
       const data = (await res.json().catch(() => ({}))) as {
         reply?: string
@@ -166,7 +168,7 @@ export function DemoChat() {
               maxLength={MAX_MESSAGE_CHARS}
               placeholder="Scrivi tu un messaggio…"
               autoComplete="off"
-              className="min-w-0 flex-1 bg-transparent py-2 text-[14px] text-fg placeholder:text-fg-soft focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent py-2 text-base text-fg placeholder:text-fg-soft focus:outline-none"
             />
             <button
               type="submit"
