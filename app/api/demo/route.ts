@@ -2,7 +2,7 @@
 // so the Groq key never reaches the browser. Message contents are never logged.
 import { extractBooking } from "@/lib/demo/booking"
 import { askGroq } from "@/lib/demo/groq"
-import { validateChat } from "@/lib/demo/limits"
+import { clipReply, validateChat } from "@/lib/demo/limits"
 import { createRateLimiter } from "@/lib/demo/rate-limit"
 
 export const dynamic = "force-dynamic"
@@ -38,5 +38,6 @@ export async function POST(req: Request): Promise<Response> {
   if (!result.ok) return Response.json({ exhausted: true }, { status: result.reason === "quota" ? 429 : 503 })
 
   const { text, booking } = extractBooking(result.reply)
-  return Response.json(booking ? { reply: text, booking } : { reply: text })
+  const reply = clipReply(text)
+  return Response.json(booking ? { reply, booking } : { reply })
 }

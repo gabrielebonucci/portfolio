@@ -13,7 +13,8 @@ export function KineticTitle({
     <Tag className={`${className ?? ""} font-extrabold leading-[0.86] tracking-[-0.045em]`}>
       {lines.map((line, i) => (
         <span key={line} className="kinetic-line">
-          <span style={{ animationDelay: `${i * 100}ms` }}>{line}</span>
+          {/* Trailing space, invisible at the end of a block line: keeps the words apart in the h1 text Google reads */}
+          <span style={{ animationDelay: `${i * 100}ms` }}>{i < lines.length - 1 ? `${line} ` : line}</span>
         </span>
       ))}
     </Tag>

@@ -1,9 +1,9 @@
-import { describe, expect, test } from "vitest"
+import { describe, expect, test, vi } from "vitest"
 import { BAR_NAME, systemPrompt } from "@/lib/demo/bar"
 import { extractBooking } from "@/lib/demo/booking"
 import { DAILY_LIMIT, remainingToday, spendOne } from "@/lib/demo/client-quota"
 import { askGroq, DEMO_MODEL } from "@/lib/demo/groq"
-import { MAX_MESSAGE_CHARS, validateChat } from "@/lib/demo/limits"
+import { MAX_MESSAGE_CHARS, MAX_REPLY_CHARS, validateChat } from "@/lib/demo/limits"
 import { createRateLimiter } from "@/lib/demo/rate-limit"
 
 describe("validateChat", () => {
@@ -28,7 +28,36 @@ describe("validateChat", () => {
     expect(validateChat({ messages: [{ role: "user", content: "a".repeat(MAX_MESSAGE_CHARS + 1) }] })).toEqual({ ok: false, reason: "too-long" })
   })
   test("rejects a 7th visitor message", () => {
-    expect(validateChat({ messages: Array(7).fill({ role: "user", content: "ciao" }) })).toEqual({ ok: false, reason: "too-many" })
+    const turns = Array.from({ length: 13 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "ciao" }))
+    expect(validateChat({ messages: turns })).toEqual({ ok: false, reason: "too-many" })
+  })
+  test("accepts a long bar reply in the history (only visitor turns have the 300 limit)", () => {
+    const r = validateChat({
+      messages: [
+        { role: "user", content: "Che menu avete?" },
+        { role: "assistant", content: "a".repeat(323) },
+        { role: "user", content: "ok grazie" },
+      ],
+    })
+    expect(r.ok).toBe(true)
+  })
+  test("rejects a bar reply over the reply limit", () => {
+    const r = validateChat({
+      messages: [
+        { role: "user", content: "ciao" },
+        { role: "assistant", content: "a".repeat(MAX_REPLY_CHARS + 1) },
+        { role: "user", content: "ok" },
+      ],
+    })
+    expect(r).toEqual({ ok: false, reason: "too-long" })
+  })
+  test("requires visitor and bar to alternate, starting with the visitor", () => {
+    const u = { role: "user", content: "ciao" }
+    const a = { role: "assistant", content: "Ciao!" }
+    expect(validateChat({ messages: [u, a, a, u] })).toEqual({ ok: false, reason: "invalid" })
+    expect(validateChat({ messages: [a, u] })).toEqual({ ok: false, reason: "invalid" })
+    expect(validateChat({ messages: [u, u] })).toEqual({ ok: false, reason: "invalid" })
+    expect(validateChat({ messages: [u, a, u, a, u] }).ok).toBe(true)
   })
   test("strips extra fields from messages", () => {
     const r = validateChat({ messages: [{ role: "user", content: "ciao", name: "x" }] })
@@ -45,6 +74,9 @@ describe("extractBooking", () => {
   })
   test("drops a malformed tag without a card", () => {
     expect(extractBooking("Ciao [[PRENOTAZIONE|Mario|4]]")).toEqual({ text: "Ciao" })
+  })
+  test("removes a tag cut off halfway (reply truncated by the token limit)", () => {
+    expect(extractBooking("Perfetto, ti aspettiamo! [[PRENOTAZIONE|Mario|4|sab")).toEqual({ text: "Perfetto, ti aspettiamo!" })
   })
   test("leaves plain replies alone", () => {
     expect(extractBooking("Siamo aperti fino alle 23.")).toEqual({ text: "Siamo aperti fino alle 23." })
@@ -81,6 +113,16 @@ describe("askGroq", () => {
     }) as typeof fetch
     expect(await askGroq([{ role: "user", content: "x" }], { apiKey: "k", fetchImpl: reject })).toEqual({ ok: false, reason: "error" })
     expect(await askGroq([{ role: "user", content: "x" }], { apiKey: "k", fetchImpl: ok("") })).toEqual({ ok: false, reason: "error" })
+  })
+  test("logs the Groq status on failure, never the messages", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {})
+    const status = (async () => new Response("{}", { status: 404 })) as typeof fetch
+    await askGroq([{ role: "user", content: "segreto del visitatore" }], { apiKey: "k", fetchImpl: status })
+    expect(spy).toHaveBeenCalled()
+    const logged = spy.mock.calls.flat().join(" ")
+    expect(logged).toContain("404")
+    expect(logged).not.toContain("segreto del visitatore")
+    spy.mockRestore()
   })
   test("gives up after the timeout", async () => {
     const hang = ((_: string, init: RequestInit) =>

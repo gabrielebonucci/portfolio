@@ -63,7 +63,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 
       <WorkVisual work={work} size="hero" />
       {work.kind === "agency" && (
-        <p className="mt-3 text-sm text-fg-soft">Lavoro fatto per i clienti dell&apos;agenzia: lo racconto a parole, senza schermate.</p>
+        <p className="mt-3 text-sm text-fg-soft">Lavoro fatto in agenzia: lo racconto a parole, senza schermate.</p>
       )}
 
       <div className="grid gap-x-12 pb-8 pt-16 lg:grid-cols-[1fr_2fr]">

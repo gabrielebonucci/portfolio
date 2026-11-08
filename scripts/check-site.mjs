@@ -39,7 +39,9 @@ const REQUIRED = {
   "/chi-sono": ["GraphxStudio", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Claude Code"],
   "/privacy": ["Groq", "Netlify"],
 }
-const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key"]
+const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
+  // Agency works have no official clients to point to (Web Hospitality) or are internal (Gestionale)
+  "lavoro fatto per i clienti dell"]
 const PRIVATE_REPO = /github\.com\/gabrielebonucci\/(barton-ai-platform|gestionale-prenotazioni-agriturismo|gestione-prenotazioni)\b/
 const REDIRECTS = {
   "/projects": "/lavori",
@@ -134,6 +136,9 @@ async function live() {
     }
     const text = visibleText(html)
     for (const n of needles) check(`${route} contains "${n}"`, text.includes(n))
+    // The h1 as search engines read it (tags dropped, no space added): words must not run together
+    const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
+    if (route === "/") check(`/ h1 reads "Il lavoro ripetitivo lo fa l'AI."`, h1 === "Il lavoro ripetitivo lo fa l'AI.", h1 ?? "no h1")
     check(`${route} links to WhatsApp`, html.includes(WHATSAPP))
     const lower = html.toLowerCase()
     for (const f of FORBIDDEN) check(`${route} has no "${f}"`, !lower.includes(f))
@@ -165,6 +170,13 @@ async function live() {
   }
 
   try {
+    const robots = await (await fetch(BASE_URL + "/robots.txt")).text()
+    check("robots.txt lets Google load CSS and JS", !/Disallow:\s*\/_next\//i.test(robots), robots.replace(/\s+/g, " ").slice(0, 120))
+  } catch (e) {
+    check("robots.txt lets Google load CSS and JS", false, e.message)
+  }
+
+  try {
     const res = await fetch(BASE_URL + "/cv.pdf")
     const size = (await res.arrayBuffer()).byteLength
     const local = fs.statSync(path.join(root, "public/cv.pdf")).size
@@ -175,7 +187,8 @@ async function live() {
 
   // Too many messages must be refused before any call to Groq
   try {
-    const messages = Array.from({ length: 7 }, () => ({ role: "user", content: "ciao" }))
+    // 7 visitor turns with the bar replies in between, as the chat UI sends them
+    const messages = Array.from({ length: 13 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "ciao" }))
     const res = await fetch(BASE_URL + "/api/demo", {
       method: "POST",
       headers: { "content-type": "application/json" },

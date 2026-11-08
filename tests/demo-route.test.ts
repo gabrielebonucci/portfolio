@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { POST } from "@/app/api/demo/route"
+import { MAX_REPLY_CHARS } from "@/lib/demo/limits"
 
 const groqReply = (content: string, status = 200) =>
   vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status }))
@@ -30,10 +31,20 @@ test("returns the reply and the booking card", async () => {
   expect(await res.json()).toEqual({ reply: "Ciao", booking: { nome: "Anna", persone: "2", giorno: "sabato", ora: "20:30" } })
 })
 
+test("trims a very long Groq reply so it fits the next request", async () => {
+  vi.stubGlobal("fetch", groqReply("Menu. ".repeat(400)))
+  const res = await post(one)
+  const body = (await res.json()) as { reply: string }
+  expect(body.reply.length).toBeLessThanOrEqual(MAX_REPLY_CHARS)
+  const next = await post({ messages: [...one.messages, { role: "assistant", content: body.reply }, { role: "user", content: "ok" }] })
+  expect(next.status).toBe(200)
+})
+
 test("refuses a 7th visitor message without calling Groq", async () => {
   const fetchSpy = groqReply("x")
   vi.stubGlobal("fetch", fetchSpy)
-  const res = await post({ messages: Array(7).fill({ role: "user", content: "ciao" }) })
+  const turns = Array.from({ length: 13 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "ciao" }))
+  const res = await post({ messages: turns })
   expect(res.status).toBe(400)
   expect(await res.json()).toEqual({ error: "too-many" })
   expect(fetchSpy).not.toHaveBeenCalled()

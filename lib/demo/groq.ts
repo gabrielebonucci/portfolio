@@ -26,12 +26,18 @@ export async function askGroq(
       // A visitor never waits forever: after the timeout the chat shows the WhatsApp fallback
       signal: AbortSignal.timeout(opts.timeoutMs ?? 10_000),
     })
-    if (res.status === 429) return { ok: false, reason: "quota" }
-    if (!res.ok) return { ok: false, reason: "error" }
+    if (!res.ok) {
+      // Status and Groq's error code only: the body could quote the visitor's messages
+      const err = ((await res.json().catch(() => null)) as { error?: { code?: string; type?: string } } | null)?.error
+      console.error("[demo] Groq HTTP", res.status, err?.code ?? err?.type ?? "")
+      return { ok: false, reason: res.status === 429 ? "quota" : "error" }
+    }
     const data = (await res.json()) as { choices?: { message?: { content?: string } }[] }
     const reply = data.choices?.[0]?.message?.content?.trim()
+    if (!reply) console.error("[demo] Groq returned an empty reply")
     return reply ? { ok: true, reply } : { ok: false, reason: "error" }
-  } catch {
+  } catch (e) {
+    console.error("[demo] Groq request failed:", e instanceof Error ? e.name : "unknown")
     return { ok: false, reason: "error" }
   }
 }

@@ -9,10 +9,12 @@ export interface Booking {
 }
 
 const TAG = /\[\[PRENOTAZIONE\|([^\]]*)\]\]/
+// A tag the token limit cut off before its closing brackets
+const CUT_TAG = /\[\[[^\]]*\]?$/
 
 export function extractBooking(reply: string): { text: string; booking?: Booking } {
   const match = reply.match(TAG)
-  if (!match) return { text: reply.trim() }
+  if (!match) return { text: reply.replace(CUT_TAG, "").trim() }
   const text = reply.replace(TAG, "").trim()
   const parts = match[1].split("|").map((p) => p.trim())
   if (parts.length !== 4 || parts.some((p) => !p)) return { text }
