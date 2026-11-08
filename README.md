@@ -2,7 +2,7 @@
 
 Sito di Gabriele Bonucci: servizi AI per piccole attività (assistente WhatsApp, automazioni, Prenota Calcetto), lavori e "Chi sono". Solo italiano.
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Ospitato su Netlify.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Ospitato su Vercel.
 
 ## Avvio in locale
 
@@ -35,9 +35,9 @@ npm run check       # in un altro terminale: pagine, testi vietati, redirect, co
 - `app/api/demo/route.ts`: la funzione server che parla con Groq. La chiave resta sul server.
 - `app/globals.css`: colori (un solo blu), grana, animazioni. Con "riduci movimento" attivo tutto resta fermo.
 
-## Pubblicazione (Netlify)
+## Pubblicazione (Vercel)
 
-`netlify.toml` contiene già il comando di build. Su Netlify va impostata la variabile d'ambiente `GROQ_API_KEY`. L'account Groq deve restare sul piano gratuito, senza carta collegata: così la demo non può costare niente.
+Vercel riconosce Next.js da solo, non serve configurazione. Nelle impostazioni del progetto Vercel va aggiunta la variabile d'ambiente `GROQ_API_KEY` (ambiente Production). L'account Groq deve restare sul piano gratuito, senza carta collegata: così la demo non può costare niente.
 
 ## Regole sui testi
 

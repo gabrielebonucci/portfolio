@@ -125,6 +125,7 @@ Storia, competenze dette in modo onesto (come nel CV), esperienze, formazione, f
 
 - Repo esistente: Next.js 16, React 19, TypeScript, Tailwind 4, npm (`package-lock.json` è l'unico lockfile). Dominio pubblico: https://www.gabrielebonucci.com.
 - **Hosting: si passa da Vercel a Netlify** (permesso dato da Gabriele il 2026-11-07), perché il piano gratuito di Vercel vieta l'uso commerciale e il sito promuove servizi. La chiamata a Groq gira come funzione server su Netlify. Il dominio va ricollegato a Netlify (DNS) solo quando il nuovo sito è pronto, e Vercel Analytics va sostituito o tolto. Il vecchio progetto Vercel si spegne solo dopo che il dominio funziona su Netlify.
+  - **Aggiornamento 2026-11-08:** Gabriele ha deciso che il sito **resta su Vercel**. La funzione server della demo gira su Vercel e la privacy nomina Vercel; Vercel Analytics resta tolto. Il passaggio a Netlify è annullato.
 - Contatti in `lib/site-config.ts` (telefono +39 366 147 3344, da usare anche per il link WhatsApp).
 - `scripts/check-site.mjs` (`npm run check`) va aggiornato: oggi vieta la parola "whatsapp" e controlla pagine e testi del vecchio sito. Il divieto di "booking.com" e "15 minuti" resta.
 - Gabriele lavora a tempo pieno: il sito deve essere facile da aggiornare (aggiungere un lavoro = aggiungere dati, non scrivere una pagina a mano).

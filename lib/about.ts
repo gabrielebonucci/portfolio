@@ -12,7 +12,7 @@ export const skills: { title: string; items: string }[] = [
   { title: "WordPress e hosting", items: "Temi e plugin, manutenzione e sicurezza, Plesk, cPanel, DNS, SEO" },
   { title: "Sviluppo con l'AI", items: "Claude Code, n8n, API dei modelli AI (Groq), modelli in locale con Ollama" },
   { title: "Back-end, livello base", items: "Node.js, Express, PHP, Laravel, MySQL, Firebase" },
-  { title: "Strumenti", items: "Git, GitHub, Netlify, Stripe, Photoshop, Canva" },
+  { title: "Strumenti", items: "Git, GitHub, Vercel, Stripe, Photoshop, Canva" },
 ]
 
 export const experience: { role: string; company: string; period: string; text: string; points?: string[] }[] = [

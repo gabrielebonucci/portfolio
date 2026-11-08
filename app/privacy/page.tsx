@@ -14,7 +14,7 @@ const sections = [
   },
   {
     title: "Dove gira il sito",
-    text: "Il sito è ospitato da Netlify. Come ogni servizio di hosting, Netlify registra dati tecnici delle visite (per esempio l'indirizzo IP e il browser) per far funzionare e proteggere le pagine.",
+    text: "Il sito è ospitato da Vercel. Come ogni servizio di hosting, Vercel registra dati tecnici delle visite (per esempio l'indirizzo IP e il browser) per far funzionare e proteggere le pagine.",
   },
   {
     title: "Cookie e statistiche",

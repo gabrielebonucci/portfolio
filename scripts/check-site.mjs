@@ -37,9 +37,11 @@ const REQUIRED = {
     ]),
   ),
   "/chi-sono": ["GraphxStudio", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Claude Code"],
-  "/privacy": ["Groq", "Netlify"],
+  "/privacy": ["Groq", "Vercel"],
 }
 const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
+  // The site stays on Vercel (Gabriele, 2026-11-08)
+  "netlify",
   // Agency works have no official clients to point to (Web Hospitality) or are internal (Gestionale)
   "lavoro fatto per i clienti dell"]
 const PRIVATE_REPO = /github\.com\/gabrielebonucci\/(barton-ai-platform|gestionale-prenotazioni-agriturismo|gestione-prenotazioni)\b/

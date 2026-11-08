@@ -9,7 +9,7 @@ function post(body: unknown, ip?: string) {
   return POST(
     new Request("http://localhost/api/demo", {
       method: "POST",
-      headers: { "content-type": "application/json", ...(ip ? { "x-nf-client-connection-ip": ip } : {}) },
+      headers: { "content-type": "application/json", ...(ip ? { "x-real-ip": ip } : {}) },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   )
