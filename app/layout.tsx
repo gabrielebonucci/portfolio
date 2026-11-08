@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { Bricolage_Grotesque, Space_Mono } from "next/font/google"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
-import { siteConfig } from "@/lib/site-config"
+import { ogImage, siteConfig } from "@/lib/site-config"
 
 import "./globals.css"
 
@@ -44,24 +44,20 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.shortName,
-    images: [{ url: "/developer-portrait.jpg", width: 800, height: 800, alt: siteConfig.name }],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/developer-portrait.jpg"],
+    images: [ogImage.url],
   },
   robots: { index: true, follow: true },
+  // app/favicon.ico (16-48 px) is added by Next; the manifest comes from app/manifest.ts
   icons: {
-    icon: [
-      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: "/apple-icon.png",
+    icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: "/apple-touch-icon.png",
   },
-  manifest: "/site.webmanifest",
 }
 
 export default function RootLayout({

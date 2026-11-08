@@ -1,6 +1,7 @@
 // Content and accessibility checks for the portfolio.
 // Usage: start the site (npm run build && npm start), then `npm run check`.
 // BASE_URL defaults to http://localhost:3000. Exit code 1 if any check fails.
+import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -42,6 +43,8 @@ const REQUIRED = {
 const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
   // The site stays on Vercel (Gabriele, 2026-11-08)
   "netlify",
+  // The template the repo started from (its manifest and logo)
+  "eincode", "ehsan",
   // Agency works have no official clients to point to (Web Hospitality) or are internal (Gestionale)
   "lavoro fatto per i clienti dell"]
 const PRIVATE_REPO = /github\.com\/gabrielebonucci\/(barton-ai-platform|gestionale-prenotazioni-agriturismo|gestione-prenotazioni)\b/
@@ -55,6 +58,8 @@ const REDIRECTS = {
 
 const results = []
 const check = (name, ok, detail = "") => results.push({ name, ok, detail })
+// og:image URLs seen across the pages, loaded once each
+const previews = new Set()
 
 function visibleText(html) {
   return html
@@ -120,6 +125,15 @@ function filesUnder(dir, exts) {
 // Static: old site leftovers
 check("lib/i18n.tsx removed", !fs.existsSync(path.join(root, "lib/i18n.tsx")))
 {
+  // Icons, manifest and placeholders of the template the repo started from ("Ein" logo, EINCODE)
+  const leftovers = ["icon.svg", "icon-light-32x32.png", "icon-dark-32x32.png", "apple-icon.png", "placeholder-logo.png", "placeholder-logo.svg", "placeholder.svg", "site.webmanifest", "og-images"]
+    .filter((f) => fs.existsSync(path.join(root, "public", f)))
+  check("template icons removed from public/", leftovers.length === 0, leftovers.join(", "))
+  const favicon = path.join(root, "app/favicon.ico")
+  const hash = fs.existsSync(favicon) ? crypto.createHash("sha256").update(fs.readFileSync(favicon)).digest("hex") : ""
+  check("favicon.ico is not the template's", hash !== "4c03ea525a246b486e351b4b87b5a3e0af4c35d6b7473280b5ad73efd97daefc")
+}
+{
   const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
   check("no @vercel/analytics", !pkg.dependencies?.["@vercel/analytics"] && !pkg.devDependencies?.["@vercel/analytics"])
 }
@@ -141,6 +155,11 @@ async function live() {
     // The h1 as search engines read it (tags dropped, no space added): words must not run together
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
     if (route === "/") check(`/ h1 reads "Il lavoro ripetitivo lo fa l'AI."`, h1 === "Il lavoro ripetitivo lo fa l'AI.", h1 ?? "no h1")
+    // A page that sets its own openGraph replaces the layout's, image included
+    const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]
+    const ogSized = /<meta property="og:image:width" content="\d+"\/>/.test(html) && /<meta property="og:image:height" content="\d+"\/>/.test(html)
+    check(`${route} has a link preview with its size`, Boolean(ogImage) && ogSized, ogImage ?? "no og:image")
+    if (ogImage) previews.add(ogImage)
     check(`${route} links to WhatsApp`, html.includes(WHATSAPP))
     const lower = html.toLowerCase()
     for (const f of FORBIDDEN) check(`${route} has no "${f}"`, !lower.includes(f))
@@ -176,6 +195,48 @@ async function live() {
     check("robots.txt lets Google load CSS and JS", !/Disallow:\s*\/_next\//i.test(robots), robots.replace(/\s+/g, " ").slice(0, 120))
   } catch (e) {
     check("robots.txt lets Google load CSS and JS", false, e.message)
+  }
+
+  // Link preview (WhatsApp, Facebook, LinkedIn), icons and manifest, as they read them from the home page
+  try {
+    const html = await (await fetch(BASE_URL + "/")).text()
+    // Absolute URLs point at the custom domain: check the copy served by BASE_URL
+    const local = (u) => new URL(u.replace(/&amp;/g, "&"), BASE_URL).href.replace(SITE_DOMAIN, BASE_URL)
+    const meta = (prop) => html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`))?.[1]
+    const image = async (u) => {
+      const res = await fetch(local(u))
+      const size = (await res.arrayBuffer()).byteLength
+      return { ok: res.status === 200 && /^image\//.test(res.headers.get("content-type") ?? ""), size, detail: `${res.status} ${res.headers.get("content-type")} ${size} B` }
+    }
+
+    check("home preview is the 1200x630 card", meta("og:image:width") === "1200" && meta("og:image:height") === "630", `${meta("og:image:width")}x${meta("og:image:height")}`)
+    for (const og of previews) {
+      const img = await image(og)
+      // WhatsApp shows no preview for images over about 300 KB
+      check(`preview ${og.replace(SITE_DOMAIN, "")} loads and is under 300 KB`, img.ok && img.size <= 300 * 1024, img.detail)
+    }
+
+    const links = [...html.matchAll(/<link[^>]*rel="(icon|apple-touch-icon)"[^>]*>/g)].map((m) => ({ rel: m[1], href: m[0].match(/href="([^"]*)"/)?.[1] }))
+    check("has an icon and an apple-touch-icon", links.some((l) => l.rel === "icon") && links.some((l) => l.rel === "apple-touch-icon"))
+    for (const l of links) {
+      const img = await image(l.href)
+      check(`${l.rel} ${l.href} loads`, img.ok, img.detail)
+    }
+
+    const manifestHref = html.match(/<link[^>]*rel="manifest"[^>]*href="([^"]*)"/)?.[1] ?? html.match(/<link[^>]*href="([^"]*)"[^>]*rel="manifest"/)?.[1]
+    if (!manifestHref) check("manifest linked", false)
+    else {
+      const text = await (await fetch(local(manifestHref))).text()
+      const manifest = JSON.parse(text)
+      check("manifest names Gabriele, in the site's blue", manifest.name?.includes("Gabriele Bonucci") && manifest.theme_color === "#2f3cff", `${manifest.name} ${manifest.theme_color}`)
+      check("manifest has no template text", !/eincode|ehsan/i.test(text))
+      for (const icon of manifest.icons ?? []) {
+        const img = await image(icon.src)
+        check(`manifest icon ${icon.src} loads`, img.ok, img.detail)
+      }
+    }
+  } catch (e) {
+    check("link preview, icons and manifest", false, e.message)
   }
 
   try {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { WorkRow } from "@/components/works/work-row"
-import { siteConfig } from "@/lib/site-config"
+import { ogImage, siteConfig } from "@/lib/site-config"
 import { works } from "@/lib/works"
 
 const description =
@@ -9,7 +9,7 @@ const description =
 export const metadata: Metadata = {
   title: "Lavori",
   description,
-  openGraph: { title: `Lavori | ${siteConfig.name}`, description, url: `${siteConfig.url}/lavori`, type: "website" },
+  openGraph: { title: `Lavori | ${siteConfig.name}`, description, url: `${siteConfig.url}/lavori`, type: "website", images: [ogImage] },
   alternates: { canonical: `${siteConfig.url}/lavori` },
 }
 

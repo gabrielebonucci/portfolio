@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { bio, education, experience, languages, outside, skills } from "@/lib/about"
-import { siteConfig } from "@/lib/site-config"
+import { ogImage, siteConfig } from "@/lib/site-config"
 
 const description =
   "Gabriele Bonucci, junior web developer di Spoleto: esperienza in GraphxStudio, formazione, competenze e CV."
@@ -10,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: "Chi sono",
   description,
-  openGraph: { title: `Chi sono | ${siteConfig.name}`, description, url: `${siteConfig.url}/chi-sono`, type: "profile" },
+  openGraph: { title: `Chi sono | ${siteConfig.name}`, description, url: `${siteConfig.url}/chi-sono`, type: "profile", images: [ogImage] },
   alternates: { canonical: `${siteConfig.url}/chi-sono` },
 }
 

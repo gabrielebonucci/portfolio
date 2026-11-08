@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { WorkVisual } from "@/components/works/work-visual"
-import { siteConfig } from "@/lib/site-config"
+import { ogImage, siteConfig } from "@/lib/site-config"
 import { AGENCY_LABEL, getWork, works } from "@/lib/works"
 
 export const dynamicParams = false
@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: work.line,
       url,
       type: "article",
-      ...(work.image ? { images: [{ url: work.image.src, alt: work.image.alt }] } : {}),
+      // Own works show their screenshot; agency works (no screenshots) the site's card
+      images: [work.image ? { url: work.image.src, width: work.image.width, height: work.image.height, alt: work.image.alt } : ogImage],
     },
     alternates: { canonical: url },
   }

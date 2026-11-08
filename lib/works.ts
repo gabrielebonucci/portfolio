@@ -12,7 +12,7 @@ export interface Work {
   // "own" works get a real screenshot; agency works are told in words only
   kind: "own" | "agency"
   // Screenshot in /public, e.g. "/lavori/barton-ai.jpg"
-  image?: { src: string; alt: string }
+  image?: { src: string; alt: string; width: number; height: number }
   problem: string
   did: string
   learned: string
@@ -30,7 +30,7 @@ export const works: Work[] = [
     line: "Richiami per tagliandi e revisioni scritti dall'AI e controllati da una persona.",
     year: "2026",
     kind: "own",
-    image: { src: "/lavori/cruscotto-post-vendita.jpg", alt: "Cruscotto Post-vendita: scadenze per sede e ore di officina per settimana, con dati di esempio" },
+    image: { src: "/lavori/cruscotto-post-vendita.jpg", alt: "Cruscotto Post-vendita: scadenze per sede e ore di officina per settimana, con dati di esempio", width: 1440, height: 900 },
     problem:
       "Demo per un'azienda del settore automotive. Un'officina ha tanti clienti con tagliando, revisione o cambio gomme in scadenza, e richiamarli uno per uno a mano porta via tempo: molti se ne dimenticano.",
     did: "Si importa l'elenco clienti dell'officina, un file CSV come quello che esce dal gestionale. Il programma calcola chi ha una scadenza vicina con regole fisse e testate. L'AI scrive il messaggio di richiamo come testo-modello: nomi, targhe e date li inserisce il programma, così l'AI non vede mai i dati dei clienti. Prima dell'invio una persona controlla sempre il testo. I dati sono di esempio e l'invio è simulato.",
@@ -45,7 +45,7 @@ export const works: Work[] = [
     line: "Prenotazioni dei campi per il gestore, in prova con il primo centro sportivo.",
     year: "2026",
     kind: "own",
-    image: { src: "/lavori/prenota-calcetto.jpg", alt: "Prenota Calcetto con dati di esempio: a sinistra gli orari liberi per il giocatore, a destra la serata del gestore con chi ha pagato" },
+    image: { src: "/lavori/prenota-calcetto.jpg", alt: "Prenota Calcetto con dati di esempio: a sinistra gli orari liberi per il giocatore, a destra la serata del gestore con chi ha pagato", width: 1440, height: 900 },
     problem:
       "I gestori dei campi da calcetto prendono le prenotazioni su WhatsApp: messaggi a tutte le ore, disdette all'ultimo minuto e quote dei giocatori da rincorrere.",
     did: "Un'app web. Il giocatore apre il link del centro, sceglie giorno e ora ed entra con Google; paga al campo, come sempre. Il gestore vede le prenotazioni del giorno, segna i pagamenti e gestisce gruppi fissi e chiusure, con regole che decide lui. È in prova con il primo centro sportivo.",
@@ -60,7 +60,7 @@ export const works: Work[] = [
     line: "Assistente HR con un modello AI in locale: risponde su ferie e permessi citando il regolamento.",
     year: "2026",
     kind: "own",
-    image: { src: "/lavori/barton-ai.jpg", alt: "Barton AI: la chat risponde sui giorni di ferie residui e cita il regolamento" },
+    image: { src: "/lavori/barton-ai.jpg", alt: "Barton AI: la chat risponde sui giorni di ferie residui e cita il regolamento", width: 1440, height: 900 },
     problem:
       "Caso di studio preparato per un colloquio con un'azienda multi-utility. Le domande su ferie, permessi e smart working occupano gli uffici HR, e la risposta dipende dai dati del singolo dipendente e dal regolamento interno.",
     did: "Un assistente in chat per dipendenti e HR. Il modello gira in locale con Ollama, quindi nessun dato dei dipendenti esce dall'azienda. Non calcola niente da solo: agisce solo tramite funzioni che applicano le regole, con ruoli, approvazioni e registro delle azioni.",
@@ -113,7 +113,7 @@ export const works: Work[] = [
     line: "Sito e gestionale da telefono per la mia squadra di calcio a 7.",
     year: "2026",
     kind: "own",
-    image: { src: "/lavori/trankiliti-fc.jpg", alt: "Home del sito Trankiliti FC con lo stemma della squadra" },
+    image: { src: "/lavori/trankiliti-fc.jpg", alt: "Home del sito Trankiliti FC con lo stemma della squadra", width: 1280, height: 800 },
     problem:
       "La mia squadra nella Seven League di Spoleto non aveva un posto unico per risultati, classifica, rosa e news.",
     did: "Il sito della squadra: risultati, prossima partita, classifica, rosa e news. Il gestionale si usa dal telefono, anche durante la partita per segnare i gol in diretta, e classifica e statistiche si calcolano da sole.",

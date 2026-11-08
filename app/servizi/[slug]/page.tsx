@@ -5,7 +5,7 @@ import { LiveDemo } from "@/components/demo/live-demo"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { WorkVisual } from "@/components/works/work-visual"
 import { getService, services } from "@/lib/services"
-import { siteConfig } from "@/lib/site-config"
+import { ogImage, siteConfig } from "@/lib/site-config"
 import { getWork } from "@/lib/works"
 
 export const dynamicParams = false
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: service.name,
     description: service.line,
-    openGraph: { title: `${service.name} | ${siteConfig.name}`, description: service.line, url, type: "website" },
+    openGraph: { title: `${service.name} | ${siteConfig.name}`, description: service.line, url, type: "website", images: [ogImage] },
     alternates: { canonical: url },
   }
 }

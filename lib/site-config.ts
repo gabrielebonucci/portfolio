@@ -18,6 +18,15 @@ export const siteConfig = {
   instagramHandle: "@unbugalgiorno",
 } as const
 
+// Preview shown next to a shared link (WhatsApp, Facebook, LinkedIn). Pages that set their own
+// openGraph must list it again: Next replaces the whole openGraph object, image included.
+export const ogImage = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Gabriele Bonucci: il lavoro ripetitivo lo fa l'AI. Assistenti WhatsApp, automazioni, prenotazioni.",
+}
+
 // Link "click to chat": opens WhatsApp with an optional pre-filled message
 export function whatsappUrl(text?: string): string {
   const base = `https://wa.me/${siteConfig.whatsappNumber}`
