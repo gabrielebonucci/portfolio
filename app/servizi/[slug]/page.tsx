@@ -35,7 +35,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* 1. The problem, as the owner would say it */}
       <section className="pb-16 pt-10 lg:pt-16">
         <p className="mono">
-          {service.number} · {service.name}
+          {services.length > 1 ? `${service.number} · ${service.name}` : service.name}
         </p>
         <h1 className="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
           {service.problem}

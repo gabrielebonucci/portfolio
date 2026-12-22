@@ -18,8 +18,8 @@ export function ServiceList() {
           <li key={row.href} className="border-b border-fg">
             <Link href={row.href} className="group grid gap-x-12 gap-y-2 py-8 md:grid-cols-2">
               <span>
-                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-                <span className="mt-3 block text-3xl font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline sm:text-4xl">
+                {rows.length > 1 && <span className="mono">{String(i + 1).padStart(2, "0")}</span>}
+                <span className={`${rows.length > 1 ? "mt-3 " : ""}block text-3xl font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline sm:text-4xl`}>
                   {row.name}
                 </span>
               </span>
