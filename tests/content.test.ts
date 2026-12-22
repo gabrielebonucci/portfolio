@@ -50,6 +50,8 @@ test("honesty", () => {
     expect(JSON.stringify(calcetto)).toContain("online con un campo di prova")
     expect(JSON.stringify(calcetto)).not.toContain("in prova con")
   }
+  // The manager can't set the cancellation rules: a player can cancel until the hour starts
+  expect(JSON.stringify(getService("prenota-calcetto")!.steps)).not.toContain("disdett")
   expect(JSON.stringify(getWork("cruscotto-post-vendita"))).toContain("settore automotive")
 })
 

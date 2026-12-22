@@ -30,6 +30,7 @@ npm run check       # in un altro terminale: pagine, testi vietati, redirect, co
 - `lib/site-config.ts`: contatti, titolo, descrizione e l'interruttore del Servizio CV (vedi sotto).
 - `lib/works.ts`: i lavori. **Per aggiungere un lavoro basta aggiungere un elemento all'array**: elenco, pagina e sitemap si aggiornano da soli. Gli screenshot vanno in `public/lavori/`. Se aggiungi un lavoro, aggiungilo anche a `WORKS` in `scripts/check-site.mjs`.
 - `lib/about.ts`: la pagina "Chi sono".
+- `docs/cv.tex`: il sorgente di `public/cv.pdf`. Dopo una modifica compila con `lualatex cv.tex`, copia il PDF in `public/` e aggiorna `CV_SIZE` in `scripts/check-site.mjs`.
 - `app/globals.css`: colori (un solo blu), grana, animazioni. Con "riduci movimento" attivo tutto resta fermo.
 
 ## Accendere il Servizio CV
@@ -47,7 +48,7 @@ Vercel riconosce Next.js da solo, non serve configurazione né variabili d'ambie
 ## Regole sui testi
 
 - Niente prezzi e niente Partita IVA.
-- I lavori in PHP/Laravel/Node sono "sviluppati con Claude Code".
+- I lavori in PHP/Laravel/Node sono "sviluppati con Claude Code", anche nel CV.
 - Prenota Calcetto è "online con un campo di prova" e cerca il primo gestore: non scrivere che qualcuno la usa già.
 - Nessun indirizzo vercel.app nei testi.
 - Il Cruscotto Post-vendita è una "demo per un'azienda del settore automotive", senza nominare l'azienda.

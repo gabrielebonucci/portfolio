@@ -42,7 +42,7 @@ export const services: Service[] = [
       },
       {
         title: "Tu vedi tutto in una pagina",
-        text: "Le partite del giorno, chi ha pagato, i gruppi fissi e le chiusure. Le regole, come le disdette, le decidi tu.",
+        text: "Le partite del giorno, chi ha pagato, i gruppi fissi e le chiusure. Orari e prezzi li decidi tu.",
       },
     ],
     workSlug: "prenota-calcetto",

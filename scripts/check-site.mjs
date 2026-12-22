@@ -1,6 +1,7 @@
 // Content and accessibility checks for the portfolio.
 // Usage: start the site (npm run build && npm start), then `npm run check`.
 // BASE_URL defaults to http://localhost:3000. Exit code 1 if any check fails.
+import { execFileSync } from "node:child_process"
 import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
@@ -8,7 +9,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"
-const CV_SIZE = 62422 // ai-job-search/cv/main_portfolio_generale.pdf
+const CV_SIZE = 62223 // compiled from docs/cv.tex
 const SITE_DOMAIN = "https://www.gabrielebonucci.com"
 const WHATSAPP = "https://wa.me/393661473344"
 const CV_SERVICE = "https://cv.gabrielebonucci.com"
@@ -27,7 +28,7 @@ const AGENCY = ["web-hospitality", "gestionale-prenotazioni", "web-beauty"]
 const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 
 const REQUIRED = {
-  "/": ["Faccio siti e app per il web.", "Scrivimi su WhatsApp", "Guarda i lavori", "Prenota Calcetto", "Cruscotto Post-vendita", "gabriele bonucci"],
+  "/": ["Junior web developer.", "Scrivimi su WhatsApp", "Guarda i lavori", "Prenota Calcetto", "Cruscotto Post-vendita", "gabriele bonucci"],
   "/servizi/prenota-calcetto": ["È online con un campo di prova e cerco il primo gestore", "Parliamone su WhatsApp"],
   "/lavori": Object.values(WORKS),
   ...Object.fromEntries(
@@ -145,6 +146,21 @@ check("lib/i18n.tsx removed", !fs.existsSync(path.join(root, "lib/i18n.tsx")))
   check("no @vercel/analytics", !pkg.dependencies?.["@vercel/analytics"] && !pkg.devDependencies?.["@vercel/analytics"])
 }
 
+// Static: the CV follows the same rules as the pages. Reading a PDF needs pdftotext (comes with Git for Windows and MiKTeX)
+{
+  let cv
+  try {
+    cv = execFileSync("pdftotext", [path.join(root, "public/cv.pdf"), "-"], { encoding: "utf8" }).replace(/\s+/g, " ").toLowerCase()
+  } catch {
+    console.log("SKIP cv.pdf text: pdftotext not found")
+  }
+  if (cv) {
+    const bad = ["booking.com", "build vs buy", "back-end e database", "integrazioni in php"].filter((b) => cv.includes(b))
+    check("cv.pdf has no forbidden text", bad.length === 0, bad.join(", "))
+    check("cv.pdf lists Node, PHP and Laravel under Claude Code", /progetti sviluppati con claude code: node\.js, express\.js, php, composer, laravel/.test(cv))
+  }
+}
+
 // Live: pages, redirects, sitemap, CV, CV service link
 async function live() {
   for (const [route, needles] of Object.entries(REQUIRED)) {
@@ -161,7 +177,7 @@ async function live() {
     for (const n of needles) check(`${route} contains "${n}"`, text.includes(n))
     // The h1 as search engines read it (tags dropped, no space added): words must not run together
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
-    if (route === "/") check(`/ h1 reads "Faccio siti e app per il web."`, h1 === "Faccio siti e app per il web.", h1 ?? "no h1")
+    if (route === "/") check(`/ h1 reads "Junior web developer."`, h1 === "Junior web developer.", h1 ?? "no h1")
     // A page that sets its own openGraph replaces the layout's, image included
     const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]
     const ogSized = /<meta property="og:image:width" content="\d+"\/>/.test(html) && /<meta property="og:image:height" content="\d+"\/>/.test(html)

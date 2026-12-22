@@ -19,8 +19,10 @@ export default function Home() {
 
       <section className="mx-auto grid max-w-7xl gap-14 px-4 pb-20 pt-10 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pt-16">
         <div>
-          <KineticTitle lines={["Faccio siti", "e app per", "il web."]} className="text-[clamp(3.4rem,9.5vw,8.25rem)]" />
-          <p className="mt-7 max-w-md text-xl font-medium leading-snug">{siteConfig.description}</p>
+          <KineticTitle lines={["Junior", "web", "developer."]} className="text-[clamp(3.4rem,9.5vw,8rem)]" />
+          <p className="mt-7 max-w-md text-xl font-medium leading-snug">
+            Sono di Spoleto e lavoro con Claude Code, un&apos;AI che aiuta a scrivere codice: le decisioni e i controlli restano miei.
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <WhatsAppButton text="Ciao Gabriele, ho visto il tuo sito. Ne parliamo?" />
             <Link

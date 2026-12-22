@@ -36,7 +36,7 @@ export const ogImage = {
   url: "/og.jpg",
   width: 1200,
   height: 630,
-  alt: "Gabriele Bonucci: faccio siti e app per il web. Junior web developer, Spoleto.",
+  alt: "Gabriele Bonucci, junior web developer. Spoleto, Umbria.",
 }
 
 // Link "click to chat": opens WhatsApp with an optional pre-filled message
