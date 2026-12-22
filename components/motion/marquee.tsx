@@ -1,4 +1,4 @@
-// Strip that scrolls the service names. The second copy only closes the loop, so it is hidden from screen readers.
+// Strip that scrolls the names of his own works. The second copy only closes the loop, so it is hidden from screen readers.
 export function Marquee({ items }: { items: string[] }) {
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">

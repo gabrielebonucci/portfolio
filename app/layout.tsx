@@ -28,10 +28,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "assistente WhatsApp",
-    "automazioni AI",
-    "prenotazioni online",
     "Gabriele Bonucci",
+    "junior web developer",
+    "Prenota Calcetto",
     "Spoleto",
     "Umbria",
   ],

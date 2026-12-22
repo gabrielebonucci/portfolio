@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { LiveDemo } from "@/components/demo/live-demo"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { WorkVisual } from "@/components/works/work-visual"
 import { getService, services } from "@/lib/services"
@@ -29,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const service = getService((await params).slug)
   if (!service) notFound()
-  const work = service.proof.kind === "work" ? getWork(service.proof.workSlug) : undefined
+  const work = getWork(service.workSlug)
 
   return (
     <main className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -63,32 +62,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {/* 3. The proof */}
       <section aria-labelledby="prova" className="pb-20">
         <h2 id="prova" className="mono border-b border-fg pb-3">
-          {service.proof.kind === "demo" ? "Provalo adesso" : "Un esempio"}
+          Un esempio
         </h2>
-        {service.proof.kind === "demo" ? (
-          <div className="grid gap-12 pt-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div className="max-w-md space-y-4 text-lg leading-snug">
-              <p>
-                Questo è l&apos;assistente di un bar inventato, il Bar Gelsomino. Chiedigli gli orari, il menu o prenota un
-                tavolo: risponde come risponderebbe ai tuoi clienti.
-              </p>
-              <p className="text-fg-soft">La prenotazione è simulata: ti mostra cosa arriverebbe al titolare, ma non salva niente.</p>
-            </div>
-            <LiveDemo />
-          </div>
-        ) : (
-          work && (
-            <Link href={`/lavori/${work.slug}`} className="group mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-center">
-              <WorkVisual work={work} size="hero" />
-              <span>
-                <span className="block text-3xl font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline">
-                  {work.title}
-                </span>
-                <span className="mt-3 block text-lg leading-snug">{work.line}</span>
-                <span className="mono mt-5 inline-block">Guarda il lavoro →</span>
+        {work && (
+          <Link href={`/lavori/${work.slug}`} className="group mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-center">
+            <WorkVisual work={work} size="hero" />
+            <span>
+              <span className="block text-3xl font-extrabold tracking-[-0.02em] underline-offset-4 group-hover:underline">
+                {work.title}
               </span>
-            </Link>
-          )
+              <span className="mt-3 block text-lg leading-snug">{work.line}</span>
+              <span className="mono mt-5 inline-block">Guarda il lavoro →</span>
+            </span>
+          </Link>
         )}
       </section>
 

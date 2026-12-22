@@ -4,7 +4,7 @@ import { ogImage, siteConfig } from "@/lib/site-config"
 import { works } from "@/lib/works"
 
 const description =
-  "Lavori di Gabriele Bonucci: automazioni con l'AI, prenotazioni online e strumenti web, fatti da solo o in agenzia."
+  "Lavori di Gabriele Bonucci: prenotazioni online, siti e strumenti web. Progetti miei e progetti fatti in agenzia."
 
 export const metadata: Metadata = {
   title: "Lavori",

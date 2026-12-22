@@ -42,13 +42,13 @@ export const works: Work[] = [
   {
     slug: "prenota-calcetto",
     title: "Prenota Calcetto",
-    line: "Prenotazioni dei campi per il gestore, in prova con il primo centro sportivo.",
+    line: "Prenotazioni dei campi da calcetto. È online con un campo di prova e cerco il primo gestore.",
     year: "2026",
     kind: "own",
     image: { src: "/lavori/prenota-calcetto.jpg", alt: "Prenota Calcetto con dati di esempio: a sinistra gli orari liberi per il giocatore, a destra la serata del gestore con chi ha pagato", width: 1440, height: 900 },
     problem:
       "I gestori dei campi da calcetto prendono le prenotazioni su WhatsApp: messaggi a tutte le ore, disdette all'ultimo minuto e quote dei giocatori da rincorrere.",
-    did: "Un'app web. Il giocatore apre il link del centro, sceglie giorno e ora ed entra con Google; paga al campo, come sempre. Il gestore vede le prenotazioni del giorno, segna i pagamenti e gestisce gruppi fissi e chiusure, con regole che decide lui. È in prova con il primo centro sportivo.",
+    did: "Un'app web. Il giocatore apre il link del centro, sceglie giorno e ora ed entra con Google; paga al campo, come sempre. Il gestore vede le prenotazioni del giorno, segna i pagamenti e gestisce gruppi fissi e chiusure, con regole che decide lui. È online con un campo di prova: nessun centro la usa ancora.",
     learned:
       "Partire dai problemi veri di chi gestisce un campo e tenere l'interfaccia semplicissima. E scrivere i test prima del codice, anche per le regole del database.",
     stack: ["Next.js", "React", "Supabase", "Resend", "Vitest"],

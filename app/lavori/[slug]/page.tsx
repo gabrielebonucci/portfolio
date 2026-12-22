@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 import { WorkVisual } from "@/components/works/work-visual"
+import { services } from "@/lib/services"
 import { ogImage, siteConfig } from "@/lib/site-config"
 import { AGENCY_LABEL, getWork, works } from "@/lib/works"
 
@@ -39,6 +40,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const index = works.indexOf(work)
   const prev = works[(index - 1 + works.length) % works.length]
   const next = works[(index + 1) % works.length]
+
+  const isService = services.some((s) => s.workSlug === work.slug)
 
   const sections = [
     { title: "Il problema", text: work.problem },
@@ -121,9 +124,9 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
       </nav>
 
       <section className="flex flex-col items-start gap-6 py-16 md:flex-row md:items-end md:justify-between">
-        {/* Agency work is GraphxStudio's business: no "I'll build you one" here */}
+        {/* "Do you need one?" only for what is really on offer in lib/services.ts */}
         <h2 className="text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-          {work.kind === "own" ? "Ti serve qualcosa di simile?" : "Vuoi sapere come lavoro?"}
+          {isService ? "Ti serve qualcosa di simile?" : "Vuoi sapere come lavoro?"}
         </h2>
         <WhatsAppButton
           text={

@@ -11,8 +11,8 @@ export const skills: { title: string; items: string }[] = [
   { title: "Front-end", items: "JavaScript, React, HTML, CSS, Vite, responsive design" },
   { title: "WordPress e hosting", items: "Temi e plugin, manutenzione e sicurezza, Plesk, cPanel, DNS, SEO" },
   { title: "Sviluppo con l'AI", items: "Claude Code, n8n, API dei modelli AI (Groq), modelli in locale con Ollama" },
-  { title: "Back-end, livello base", items: "Node.js, Express, PHP, Laravel, MySQL, Firebase" },
-  { title: "Strumenti", items: "Git, GitHub, Vercel, Stripe, Photoshop, Canva" },
+  { title: "Progetti sviluppati con Claude Code", items: "Node.js, Express, PHP, Laravel, Firebase, Stripe" },
+  { title: "Strumenti", items: "Git, GitHub, MySQL (livello base), Vercel, Photoshop, Canva" },
 ]
 
 export const experience: { role: string; company: string; period: string; text: string; points?: string[] }[] = [

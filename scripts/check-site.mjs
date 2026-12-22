@@ -11,6 +11,7 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"
 const CV_SIZE = 62422 // ai-job-search/cv/main_portfolio_generale.pdf
 const SITE_DOMAIN = "https://www.gabrielebonucci.com"
 const WHATSAPP = "https://wa.me/393661473344"
+const CV_SERVICE = "https://cv.gabrielebonucci.com"
 
 // Copied from lib/works.ts and lib/services.ts (an .mjs script can't import TS)
 const WORKS = {
@@ -26,10 +27,8 @@ const AGENCY = ["web-hospitality", "gestionale-prenotazioni", "web-beauty"]
 const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 
 const REQUIRED = {
-  "/": ["Il lavoro ripetitivo lo fa l'AI.", "Scrivimi su WhatsApp", "Prova la demo", "Bar Gelsomino", "Assistente WhatsApp", "Automazioni", "Prenota Calcetto", "Cruscotto Post-vendita", "gabriele bonucci"],
-  "/servizi/assistente-whatsapp": ["Bar Gelsomino", "Il resto lo decidiamo insieme", "Parliamone su WhatsApp", "non scrivere dati personali"],
-  "/servizi/automazioni": ["Cruscotto Post-vendita", "Parliamone su WhatsApp"],
-  "/servizi/prenota-calcetto": ["in prova con il primo centro sportivo", "Parliamone su WhatsApp"],
+  "/": ["Faccio siti e app per il web.", "Scrivimi su WhatsApp", "Guarda i lavori", "Prenota Calcetto", "Cruscotto Post-vendita", "gabriele bonucci"],
+  "/servizi/prenota-calcetto": ["È online con un campo di prova e cerco il primo gestore", "Parliamone su WhatsApp"],
   "/lavori": Object.values(WORKS),
   ...Object.fromEntries(
     Object.entries(WORKS).map(([slug, title]) => [
@@ -37,10 +36,16 @@ const REQUIRED = {
       [title, ...(AGENCY.includes(slug) ? [AGENCY_LABEL] : []), ...(slug === "cruscotto-post-vendita" ? ["settore automotive"] : [])],
     ]),
   ),
-  "/chi-sono": ["GraphxStudio", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Claude Code"],
-  "/privacy": ["Groq", "Vercel"],
+  "/chi-sono": ["GraphxStudio", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Progetti sviluppati con Claude Code"],
+  "/privacy": ["Vercel"],
 }
 const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
+  // Services and demo removed in December 2026
+  "assistente whatsapp", "assistenti whatsapp", "bar gelsomino", "/api/demo",
+  // Nobody uses Prenota Calcetto yet
+  "in prova con il primo", "chi lo usa ogni giorno",
+  // Clients never see a vercel.app address
+  "vercel.app",
   // The site stays on Vercel (Gabriele, 2026-11-08)
   "netlify",
   // The template the repo started from (its manifest and logo)
@@ -54,6 +59,8 @@ const REDIRECTS = {
   "/blog": "/",
   "/blog/boolflix-tmdb-react-search": "/",
   "/workbench": "/",
+  "/servizi/assistente-whatsapp": "/",
+  "/servizi/automazioni": "/",
 }
 
 const results = []
@@ -138,7 +145,7 @@ check("lib/i18n.tsx removed", !fs.existsSync(path.join(root, "lib/i18n.tsx")))
   check("no @vercel/analytics", !pkg.dependencies?.["@vercel/analytics"] && !pkg.devDependencies?.["@vercel/analytics"])
 }
 
-// Live: pages, redirects, sitemap, CV, demo guard
+// Live: pages, redirects, sitemap, CV, CV service link
 async function live() {
   for (const [route, needles] of Object.entries(REQUIRED)) {
     let html
@@ -154,7 +161,7 @@ async function live() {
     for (const n of needles) check(`${route} contains "${n}"`, text.includes(n))
     // The h1 as search engines read it (tags dropped, no space added): words must not run together
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
-    if (route === "/") check(`/ h1 reads "Il lavoro ripetitivo lo fa l'AI."`, h1 === "Il lavoro ripetitivo lo fa l'AI.", h1 ?? "no h1")
+    if (route === "/") check(`/ h1 reads "Faccio siti e app per il web."`, h1 === "Faccio siti e app per il web.", h1 ?? "no h1")
     // A page that sets its own openGraph replaces the layout's, image included
     const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]
     const ogSized = /<meta property="og:image:width" content="\d+"\/>/.test(html) && /<meta property="og:image:height" content="\d+"\/>/.test(html)
@@ -186,6 +193,8 @@ async function live() {
     const paths = locs.map((u) => u.slice(SITE_DOMAIN.length) || "/")
     const missing = Object.keys(REQUIRED).filter((r) => !paths.includes(r))
     check("sitemap lists every page", missing.length === 0, missing.join(", "))
+    const moved = Object.keys(REDIRECTS).filter((r) => paths.includes(r))
+    check("sitemap has no moved page", moved.length === 0, moved.join(", "))
   } catch (e) {
     check("sitemap", false, e.message)
   }
@@ -248,19 +257,17 @@ async function live() {
     check("cv.pdf is the new CV", false, e.message)
   }
 
-  // Too many messages must be refused before any call to Groq
+  // The CV service link (cvService in lib/site-config.ts): when it is on, its address must open a page
   try {
-    // 7 visitor turns with the bar replies in between, as the chat UI sends them
-    const messages = Array.from({ length: 13 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "ciao" }))
-    const res = await fetch(BASE_URL + "/api/demo", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ messages }),
-    })
-    const body = await res.json().catch(() => ({}))
-    check("demo refuses a 7th message", res.status === 400 && body.error === "too-many", `${res.status} ${JSON.stringify(body)}`)
+    const html = await (await fetch(BASE_URL + "/")).text()
+    const linked = html.includes(`href="${CV_SERVICE}`)
+    if (!linked) check("CV service link is off", !html.includes(CV_SERVICE))
+    else {
+      const res = await fetch(CV_SERVICE)
+      check("CV service link opens a page", res.status === 200, String(res.status))
+    }
   } catch (e) {
-    check("demo refuses a 7th message", false, e.message)
+    check("CV service link opens a page", false, e.message)
   }
 }
 

@@ -18,11 +18,7 @@ const sections = [
   },
   {
     title: "Cookie e statistiche",
-    text: "Il sito non usa cookie di profilazione e non raccoglie statistiche delle visite. La demo ricorda nel tuo browser solo quanti messaggi hai mandato oggi, per rispettare il limite giornaliero.",
-  },
-  {
-    title: "La demo dell'assistente",
-    text: "La chat del Bar Gelsomino è una demo con un locale inventato. I messaggi che scrivi vengono mandati a Groq, il servizio che genera le risposte con l'AI, e il sito non li salva. Le prenotazioni sono simulate: non arrivano a nessuno. Per questo nella demo non scrivere dati personali.",
+    text: "Il sito non usa cookie di profilazione e non raccoglie statistiche delle visite.",
   },
   {
     title: "Quando mi scrivi",
