@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { ArrowUpRight, Download } from "lucide-react"
+import { Download } from "lucide-react"
 import { GlassTitle } from "@/components/inner/glass-title"
 import motion from "@/components/inner/motion.module.css"
 import { Statement } from "@/components/inner/words"
@@ -92,10 +92,6 @@ export default function AboutPage() {
         <h2 id="fuori" className="h-section">Fuori dal lavoro</h2>
         <div className="max-w-[44rem] space-y-6 text-pretty text-xl font-medium leading-snug sm:text-2xl">
           {outside.map((o) => <p key={o.slice(0, 24)}>{o}</p>)}
-          <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2">
-            <span className="link">{siteConfig.instagramHandle}</span>
-            <ArrowUpRight aria-hidden="true" className="size-5" strokeWidth={2.4} />
-          </a>
         </div>
       </section>
     </main>

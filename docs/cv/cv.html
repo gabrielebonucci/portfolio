@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- CV di Gabriele Bonucci. Per rifare il PDF: aprire in Chrome e stampare in A4, margini "nessuno", grafica di sfondo attiva. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Gabriele Bonucci - CV</title>
+<meta name="author" content="Gabriele Bonucci">
+<style>
+@font-face { font-family: "Nome"; src: url("caratteri/Archivo-Nome.ttf"); }
+@font-face { font-family: "Titoli"; src: url("caratteri/Archivo-Titoli.ttf"); }
+@font-face { font-family: "Testo"; font-weight: 400; src: url("caratteri/InterTight-Testo.ttf"); }
+@font-face { font-family: "Testo"; font-weight: 600; src: url("caratteri/InterTight-Forte.ttf"); }
+
+@page { size: A4; margin: 0; }
+:root { --blu: #2F3CFF; --notte: #0A0F52; --grigio: #4A4E70; --linea: #D5D8EE; --lato: 14mm; --col: 29mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+body { width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto; display: flex; flex-direction: column;
+  font: 400 8.9pt/1.38 "Testo", sans-serif; color: var(--notte); font-variant-ligatures: none; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: 600; }
+ul { list-style: none; }
+
+/* Testata */
+header { background: var(--blu); color: #fff; padding: 9.5mm var(--lato) 5mm; }
+h1 { font: 400 60.9pt/.86 "Nome"; letter-spacing: -.05em; margin-left: -.6mm; white-space: nowrap; }
+.ruolo { font: 400 14.5pt/1.2 "Titoli"; letter-spacing: -.01em; word-spacing: .06em; margin-top: 4mm; }
+.contatti { display: flex; justify-content: space-between; margin-top: 3.8mm; padding-top: 2.6mm; border-top: .3mm solid rgba(255,255,255,.55); font-size: 8.8pt; }
+
+/* Corpo: titolo della sezione a sinistra, contenuto a destra */
+main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6mm var(--lato) 4mm; }
+section { display: grid; grid-template-columns: var(--col) 1fr; }
+section + section { border-top: .25mm solid var(--linea); padding-top: 3.4mm; }
+h2 { font: 400 11pt/1.2 "Titoli"; letter-spacing: -.01em; color: var(--blu); }
+h3 { font: 400 10.6pt/1.25 "Titoli"; letter-spacing: -.01em; }
+.intro { font-size: 10.8pt; line-height: 1.38; letter-spacing: -.005em; }
+
+.voce + .voce { margin-top: 2.6mm; }
+.riga { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; }
+.quando { font-size: 8.8pt; font-weight: 600; white-space: nowrap; }
+.scuola { font: 400 8.9pt/1 "Testo"; letter-spacing: 0; margin-left: 1.5mm; }
+.dove { color: var(--grigio); }
+.voce li { position: relative; padding-left: 3.4mm; margin-top: .5mm; }
+.voce li::before { content: ""; position: absolute; left: 0; top: .62em; width: 1.5mm; height: .3mm; background: var(--blu); }
+
+.progetti { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm 7mm; }
+.progetti a { color: var(--blu); font-weight: 600; font-size: 8.3pt; white-space: nowrap; }
+
+.competenze p + p { margin-top: .6mm; }
+footer { padding: 0 var(--lato) 6mm; font-size: 7pt; line-height: 1.35; color: var(--grigio); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gabriele Bonucci</h1>
+  <p class="ruolo">Full Stack Developer | Automazioni e agenti AI</p>
+  <div class="contatti">
+    <span>Spoleto (PG)</span>
+    <a href="tel:+393661473344">+39 366 147 3344</a>
+    <a href="mailto:g.bonucci99@gmail.com">g.bonucci99@gmail.com</a>
+    <a href="https://www.gabrielebonucci.com">www.gabrielebonucci.com</a>
+    <a href="https://www.linkedin.com/in/gabriele-bonucci-5334201b1/">LinkedIn</a>
+    <a href="https://github.com/gabrielebonucci">GitHub</a>
+  </div>
+</header>
+
+<main>
+<section>
+  <h2>Profilo</h2>
+  <p class="intro">Faccio siti, app e automazioni per attività locali e piccole imprese. Sviluppo con Claude Code: cosa costruire lo scelgo io, e prima di mettere online leggo il codice e lo provo.</p>
+</section>
+
+<section>
+  <h2>Esperienza</h2>
+  <div>
+    <article class="voce">
+      <div class="riga"><h3>Full Stack Developer freelance</h3><span class="quando">dic 2026 - oggi</span></div>
+      <p class="dove">Collaborazione con Digitale Locale, Foligno (PG)</p>
+      <p>Coordino la parte tecnica dei progetti e ne sviluppo una parte: app web, automazioni e strumenti con l'AI.</p>
+    </article>
+    <article class="voce">
+      <div class="riga"><h3>Junior Web &amp; Software Developer</h3><span class="quando">ago 2026 - dic 2026</span></div>
+      <p class="dove">GraphxStudio, agenzia web e marketing, Umbertide (PG)</p>
+      <ul>
+        <li>Ho seguito circa 30 siti WordPress: pagine, sicurezza, velocità, backup e aggiornamenti automatici con WP-CLI.</li>
+        <li>Ho gestito hosting, domini, DNS e certificati SSL, e risposto ai clienti per telefono e per email.</li>
+        <li>Ho curato SEO e Google Search Console, newsletter con Mailchimp, campagne Google Ads e Meta Ads.</li>
+        <li>Con Claude Code ho sviluppato un plugin WordPress di prenotazioni per agriturismi e B&amp;B (caparra online, check-in), uno strumento per gli appuntamenti dei saloni e il prototipo di un gestionale per più strutture.</li>
+      </ul>
+    </article>
+    <article class="voce">
+      <div class="riga"><h3>Data Entry Specialist</h3><span class="quando">ott 2023 - mar 2025</span></div>
+      <p class="dove">AgriEuro, e-commerce di macchine agricole, Spoleto (PG)</p>
+      <p>Schede prodotto, catalogo outlet e controllo dei prezzi. Prima in stage, poi a tempo pieno da aprile 2024.</p>
+    </article>
+    <article class="voce">
+      <div class="riga"><h3>Junior Web Designer, stage</h3><span class="quando">gen 2023 - giu 2023</span></div>
+      <p><span class="dove">Very Important Web, Spoleto (PG), da remoto.</span> Grafiche e interfacce per aziende clienti.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Progetti<br>recenti</h2>
+  <div class="progetti">
+    <article>
+      <h3>Prenota Calcetto</h3>
+      <p>App web per prenotare i campi: il gestore vede partite e pagamenti in una pagina. Online con un campo di prova.</p>
+      <a href="https://www.gabrielebonucci.com/lavori/prenota-calcetto">gabrielebonucci.com/lavori/prenota-calcetto</a>
+    </article>
+    <article>
+      <h3>Cruscotto Post-vendita</h3>
+      <p>Demo per officine, con dati di esempio. Il programma trova le auto con tagliando o revisione in scadenza, l'AI scrive il messaggio e una persona lo controlla.</p>
+      <a href="https://github.com/gabrielebonucci/cruscotto-post-vendita">github.com/gabrielebonucci/cruscotto-post-vendita</a>
+    </article>
+    <article>
+      <h3>Regia</h3>
+      <p>App per Windows che ho fatto per me. Tiene insieme progetti, scadenze e cose da decidere, e passa i compiti a uno strumento AI che prepara la bozza.</p>
+      <a href="https://www.gabrielebonucci.com/lavori/regia">gabrielebonucci.com/lavori/regia</a>
+    </article>
+    <article>
+      <h3>Campetto dei Trankiliti</h3>
+      <p>Gioco di calcio per telefono, nato dalla mia squadra. Si apre dal browser, con sfide, classifica e tornei.</p>
+      <a href="https://www.gabrielebonucci.com/lavori/campetto-dei-trankiliti">gabrielebonucci.com/lavori/campetto-dei-trankiliti</a>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Competenze</h2>
+  <div class="competenze">
+    <p><b>Sviluppo web:</b> JavaScript, React, HTML, CSS, Git e GitHub.</p>
+    <p><b>WordPress e hosting:</b> temi, plugin, Elementor, WP-CLI, Plesk, cPanel, DNS, SSL, SEO.</p>
+    <p><b>AI e automazioni:</b> Claude Code, n8n. <b>Grafica:</b> Photoshop, Canva.</p>
+    <p><b>Progetti sviluppati con Claude Code:</b> Node.js, Express, PHP, Laravel, Next.js, Supabase, Electron.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Formazione</h2>
+  <div>
+    <article class="voce">
+      <div class="riga"><h3>Master in Web Development</h3><span class="quando">lug 2025 - giu 2026</span></div>
+      <p>Boolean, online. 600 ore, soprattutto JavaScript e React. Certificato AI Coding Upskilling, agosto 2026.</p>
+    </article>
+    <article class="voce">
+      <div class="riga"><h3>Diploma ITS in Automazione e sistemi</h3><span class="quando">nov 2021 - nov 2023</span></div>
+      <p>ITS Umbria Academy, Perugia. Tecnologie Digitali delle Imprese e Sistemi IT. 800 ore di tirocinio. Voto 95/100.</p>
+    </article>
+    <article class="voce">
+      <div class="riga"><h3>Diploma di Istituto Tecnico <span class="scuola">ITCG Spagna, Spoleto (PG)</span></h3><span class="quando">2015 - 2020</span></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Lingue e altro</h2>
+  <p>Italiano madrelingua, inglese B2. Nel weekend faccio l'assistente arbitrale AIA-FIGC.</p>
+</section>
+</main>
+
+<footer>Autorizzo il trattamento dei miei dati personali ai sensi del D.Lgs. 196/2003 e del Regolamento UE 2016/679 (GDPR).</footer>
+</body>
+</html>

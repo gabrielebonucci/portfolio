@@ -23,7 +23,7 @@ export function generatePersonStructuredData() {
     name: siteConfig.name,
     url: siteConfig.url,
     image: `${siteConfig.url}/developer-portrait.jpg`,
-    sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.instagram],
+    sameAs: [siteConfig.github, siteConfig.linkedin],
     jobTitle: siteConfig.role,
     description: siteConfig.description,
     email: siteConfig.email,
