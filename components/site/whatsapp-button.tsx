@@ -1,31 +1,31 @@
 import type { ReactNode } from "react"
+import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { whatsappUrl } from "@/lib/site-config"
 
-// The main action of the site: a pill that opens WhatsApp with an optional pre-filled message
+// The main action of the site: opens WhatsApp with an optional pre-filled message
 export function WhatsAppButton({
-  text,
+  text = "Ciao Gabriele, ho visto il tuo sito. Ti racconto un'idea:",
   variant = "solid",
-  children = "Scrivimi su WhatsApp",
+  children = "Raccontami la tua idea",
   className,
+  arrow = true,
 }: {
   text?: string
   variant?: "solid" | "outline"
   children?: ReactNode
   className?: string
+  arrow?: boolean
 }) {
   return (
     <a
       href={whatsappUrl(text)}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn(
-        "inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-base font-semibold transition-transform hover:-translate-y-0.5",
-        variant === "solid" ? "bg-fg text-blue" : "border-2 border-fg text-fg",
-        className,
-      )}
+      className={cn("btn", variant === "solid" ? "btn-solid" : "lens [--r:99px]", className)}
     >
       {children}
+      {arrow && <ArrowUpRight aria-hidden="true" className="size-5" strokeWidth={2.4} />}
     </a>
   )
 }

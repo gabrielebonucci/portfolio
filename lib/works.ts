@@ -11,6 +11,8 @@ export interface Work {
   year: string
   // "own" works get a real screenshot; agency works are told in words only
   kind: "own" | "agency"
+  // The big sheets on the home: only the strongest ones
+  onHome?: boolean
   // Screenshot in /public, e.g. "/lavori/barton-ai.jpg"
   image?: { src: string; alt: string; width: number; height: number }
   problem: string
@@ -18,6 +20,11 @@ export interface Work {
   learned: string
   stack: string[]
   withClaudeCode: boolean
+  // What it is, in two or three words
+  tag: string
+  // Extra pictures for the big sheets of the home
+  phone?: { src: string; width: number; height: number }
+  video?: { src: string; poster: string; alt: string; width: number; height: number }
   liveUrl?: string
   // Only public repositories: agency and most own code is private
   repoUrl?: string
@@ -26,11 +33,13 @@ export interface Work {
 export const works: Work[] = [
   {
     slug: "cruscotto-post-vendita",
+    tag: "Strumento AI per officine",
     title: "Cruscotto Post-vendita",
     line: "Richiami per tagliandi e revisioni scritti dall'AI e controllati da una persona.",
     year: "2026",
     kind: "own",
-    image: { src: "/lavori/cruscotto-post-vendita.jpg", alt: "Cruscotto Post-vendita: scadenze per sede e ore di officina per settimana, con dati di esempio", width: 1440, height: 900 },
+    onHome: true,
+    image: { src: "/lavori/vetro/cruscotto-1.webp", alt: "Cruscotto Post-vendita con dati di esempio: scadenze per sede e ore di officina per settimana", width: 2400, height: 1500 },
     problem:
       "Demo per un'azienda del settore automotive. Un'officina ha tanti clienti con tagliando, revisione o cambio gomme in scadenza, e richiamarli uno per uno a mano porta via tempo: molti se ne dimenticano.",
     did: "Si importa l'elenco clienti dell'officina, un file CSV come quello che esce dal gestionale. Il programma calcola chi ha una scadenza vicina con regole fisse e testate. L'AI scrive il messaggio di richiamo come testo-modello: nomi, targhe e date li inserisce il programma, così l'AI non vede mai i dati dei clienti. Prima dell'invio una persona controlla sempre il testo. I dati sono di esempio e l'invio è simulato.",
@@ -41,11 +50,13 @@ export const works: Work[] = [
   },
   {
     slug: "prenota-calcetto",
+    tag: "Piattaforma di prenotazione",
     title: "Prenota Calcetto",
     line: "Prenotazioni dei campi da calcetto. È online con un campo di prova e cerco il primo gestore.",
     year: "2026",
     kind: "own",
-    image: { src: "/lavori/prenota-calcetto.jpg", alt: "Prenota Calcetto con dati di esempio: a sinistra gli orari liberi per il giocatore, a destra la serata del gestore con chi ha pagato", width: 1440, height: 900 },
+    onHome: true,
+    image: { src: "/lavori/vetro/prenota-1.webp", alt: "Prenota Calcetto: la pagina per i gestori dei campi", width: 2400, height: 1500 },
     problem:
       "I gestori dei campi da calcetto prendono le prenotazioni su WhatsApp: messaggi a tutte le ore, disdette all'ultimo minuto e quote dei giocatori da rincorrere.",
     did: "Un'app web. Il giocatore apre il link del centro, sceglie giorno e ora ed entra con Google; paga al campo, come sempre. Il gestore vede le prenotazioni del giorno, segna i pagamenti e gestisce gruppi fissi e chiusure, con regole che decide lui. È online con un campo di prova: nessun centro la usa ancora.",
@@ -55,7 +66,25 @@ export const works: Work[] = [
     withClaudeCode: true,
   },
   {
+    slug: "regia",
+    tag: "App per Windows",
+    title: "Regia",
+    line: "Una sala di controllo per il lavoro: progetti, compiti e cose da decidere in un posto solo.",
+    year: "2026",
+    kind: "own",
+    onHome: true,
+    image: { src: "/lavori/vetro/regia-1.webp", alt: "Regia con dati di esempio: i lavori in corso, il campo per dare un compito e le cose da decidere", width: 2400, height: 1500 },
+    problem:
+      "Seguo più progetti insieme, e tenere a mente a che punto è ognuno e cosa aspetta una mia decisione non era più possibile.",
+    did: "Un'app per il mio computer. Mostra i lavori divisi per contesto, le scadenze, le idee e le cose che aspettano me. Scrivo un compito, uno strumento AI prepara la bozza e il risultato torna nell'app. Pubblicare, inviare e pagare restano azioni mie.",
+    learned:
+      "Una buona schermata non mostra tutto: mostra la prossima cosa da fare.",
+    stack: ["Electron", "JavaScript", "Claude Code"],
+    withClaudeCode: true,
+  },
+  {
     slug: "barton-ai",
+    tag: "Assistente AI per aziende",
     title: "Barton AI",
     line: "Assistente HR con un modello AI in locale: risponde su ferie e permessi citando il regolamento.",
     year: "2026",
@@ -70,7 +99,56 @@ export const works: Work[] = [
     withClaudeCode: true,
   },
   {
+    slug: "motion-design",
+    tag: "Video fatti con il codice",
+    title: "Motion design",
+    line: "Animazioni e video per i social scritti come si scrive un sito, fotogramma per fotogramma.",
+    year: "2026",
+    kind: "own",
+    video: { src: "/lavori/vetro/motion.mp4", poster: "/lavori/vetro/motion.webp", alt: "Un mio video in motion design, senza audio", width: 720, height: 1280 },
+    problem:
+      "Un prodotto nuovo va anche raccontato. Un video a settimana fatto a mano costa ore, e cambiare una parola vuol dire rimontarlo.",
+    did: "Scrivo i video come pagine web: testi, tempi e movimenti sono codice, e il computer produce il filmato finito. Per cambiare una frase o un formato basta modificare una riga e rifarlo.",
+    learned: "Il ritmo conta più degli effetti: prima si scelgono i tempi, poi si anima.",
+    stack: ["HTML", "CSS", "JavaScript", "FFmpeg"],
+    withClaudeCode: true,
+  },
+  {
+    slug: "trankiliti-fc",
+    tag: "Sito e gestionale",
+    title: "Trankiliti FC",
+    line: "Sito e gestionale da telefono per la mia squadra di calcio a 7.",
+    year: "2026",
+    kind: "own",
+    image: { src: "/lavori/trankiliti-fc.jpg", alt: "Home del sito Trankiliti FC con lo stemma della squadra", width: 1280, height: 800 },
+    problem:
+      "La mia squadra nella Seven League di Spoleto non aveva un posto unico per risultati, classifica, rosa e news.",
+    did: "Il sito della squadra: risultati, prossima partita, classifica, rosa e news. Il gestionale si usa dal telefono, anche durante la partita per segnare i gol in diretta, e classifica e statistiche si calcolano da sole.",
+    learned: "Progettare prima di tutto per il telefono: il gestionale si usa a bordo campo, con una mano sola.",
+    stack: ["React", "Vite", "Firebase"],
+    withClaudeCode: true,
+    liveUrl: "https://trankilitifc-6f7ff.web.app",
+  },
+  {
+    slug: "campetto-dei-trankiliti",
+    tag: "Gioco per telefono",
+    title: "Campetto dei Trankiliti",
+    line: "Un gioco gestionale di calcio nato dalla mia squadra, che si gioca dal browser.",
+    year: "2026",
+    kind: "own",
+    image: { src: "/lavori/vetro/campetto-1.webp", alt: "Il Campetto dei Trankiliti: lo stadio pieno e i giocatori in campo", width: 2400, height: 1500 },
+    phone: { src: "/lavori/vetro/campetto-telefono-gol.webp", width: 1170, height: 2532 },
+    problem:
+      "Volevo dare alla mia squadra di calcio a 7 qualcosa di suo da fare insieme tra una partita e l'altra, che funzionasse su ogni telefono senza installare niente.",
+    did: "Si costruisce lo stadio, si raccolgono i giocatori, si gioca la partita e ci si sfida con gli amici, con classifica e tornei. Grafica, regole e suoni sono fatti in codice, senza un motore di gioco. I salvataggi restano validi a ogni aggiornamento.",
+    learned:
+      "Aggiornare un gioco mentre altri ci giocano: ogni novità passa dai test automatici, e i progressi di nessuno si possono perdere.",
+    stack: ["JavaScript", "Supabase", "Node.js"],
+    withClaudeCode: true,
+  },
+  {
     slug: "web-hospitality",
+    tag: "Plugin WordPress",
     title: "Web Hospitality",
     line: "Plugin WordPress per agriturismi e B&B, con prenotazione e caparra online.",
     year: "2026",
@@ -84,6 +162,7 @@ export const works: Work[] = [
   },
   {
     slug: "gestionale-prenotazioni",
+    tag: "Gestionale",
     title: "Gestionale prenotazioni",
     line: "Una sola app per gestire le prenotazioni di più agriturismi.",
     year: "2026",
@@ -97,6 +176,7 @@ export const works: Work[] = [
   },
   {
     slug: "web-beauty",
+    tag: "Prenotazioni online",
     title: "Web Beauty",
     line: "Prenotazione online degli appuntamenti per parrucchieri, centri estetici e saloni.",
     year: "2026",
@@ -106,21 +186,6 @@ export const works: Work[] = [
     learned: "Pensare la prenotazione dal punto di vista di chi prenota dal telefono, in pochi passaggi.",
     stack: [],
     withClaudeCode: true,
-  },
-  {
-    slug: "trankiliti-fc",
-    title: "Trankiliti FC",
-    line: "Sito e gestionale da telefono per la mia squadra di calcio a 7.",
-    year: "2026",
-    kind: "own",
-    image: { src: "/lavori/trankiliti-fc.jpg", alt: "Home del sito Trankiliti FC con lo stemma della squadra", width: 1280, height: 800 },
-    problem:
-      "La mia squadra nella Seven League di Spoleto non aveva un posto unico per risultati, classifica, rosa e news.",
-    did: "Il sito della squadra: risultati, prossima partita, classifica, rosa e news. Il gestionale si usa dal telefono, anche durante la partita per segnare i gol in diretta, e classifica e statistiche si calcolano da sole.",
-    learned: "Progettare prima di tutto per il telefono: il gestionale si usa a bordo campo, con una mano sola.",
-    stack: ["React", "Vite", "Firebase"],
-    withClaudeCode: true,
-    liveUrl: "https://trankilitifc-6f7ff.web.app",
   },
 ]
 

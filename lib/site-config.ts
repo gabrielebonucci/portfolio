@@ -1,13 +1,12 @@
 export const siteConfig = {
   name: "Gabriele Bonucci",
   shortName: "Gabriele Bonucci",
-  title: "Gabriele Bonucci, junior web developer",
+  title: "Gabriele Bonucci, piattaforme e soluzioni AI",
   description:
-    "Junior web developer di Spoleto. Lavoro con Claude Code, un'AI che aiuta a scrivere codice: le decisioni e i controlli restano miei.",
+    "Costruisco piattaforme, app e agenti AI, dall'idea al lancio. Sviluppatore full stack freelance, Spoleto.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.gabrielebonucci.com",
   location: "Spoleto, Umbria",
-  role: "Junior Web Developer",
-  employer: "GraphxStudio",
+  role: "Full Stack Developer",
   email: "g.bonucci99@gmail.com",
   phone: "+39 366 147 3344",
   phoneHref: "tel:+393661473344",
@@ -36,7 +35,7 @@ export const ogImage = {
   url: "/og.jpg",
   width: 1200,
   height: 630,
-  alt: "Gabriele Bonucci, junior web developer. Spoleto, Umbria.",
+  alt: "Gabriele Bonucci. Costruisco piattaforme e soluzioni AI.",
 }
 
 // Link "click to chat": opens WhatsApp with an optional pre-filled message

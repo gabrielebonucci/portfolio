@@ -1,10 +1,11 @@
-// Copy for the "Chi sono" page (the page for recruiters).
+// Copy for the "Chi sono" page (the page for recruiters). Facts must match Gabriele's LinkedIn profile.
 // Skill levels must stay honest: back-end work is "sviluppato con Claude Code".
 
-export const bio: string[] = [
-  "Sono un junior web developer di Spoleto. Da agosto 2026 lavoro da GraphxStudio, un'agenzia di Umbertide: sviluppo siti e strumenti web per i clienti e seguo la manutenzione di circa 30 siti WordPress.",
-  "Lavoro ogni giorno con Claude Code. Mi aiuta a progettare e scrivere codice più in fretta, ma le decisioni e i controlli restano miei: leggo quello che produce, scrivo i test e verifico prima di mettere online. Così in agenzia ho costruito un plugin di prenotazioni e un gestionale in Laravel.",
-  "Vengo dalla meccatronica (ITS Umbria Academy) e dal web design, e mi sono formato come sviluppatore con il Master full-time di Boolean. Nel weekend arbitro partite di calcio: si impara a decidere in fretta e con calma.",
+// The first paragraph stands on the glass beside the portrait
+export const bio: [string, ...string[]] = [
+  "Sviluppatore full stack freelance, di Spoleto. Collaboro con Digitale Locale, a Foligno: coordino la parte tecnica dei progetti e ne sviluppo una parte.",
+  "Vengo dalla meccatronica. Poi un anno e mezzo di data entry, un Master per diventare sviluppatore e il lavoro in agenzia.",
+  "Progetto, sviluppo e provo tutto prima di metterlo online. Uso l'AI per andare più veloce, ma il codice lo leggo sempre.",
 ]
 
 export const skills: { title: string; items: string }[] = [
@@ -15,18 +16,18 @@ export const skills: { title: string; items: string }[] = [
   { title: "Strumenti", items: "Git, GitHub, MySQL (livello base), Vercel, Photoshop, Canva" },
 ]
 
-export const experience: { role: string; company: string; period: string; text: string; points?: string[] }[] = [
+export const experience: { role: string; company: string; period: string; text: string }[] = [
+  {
+    role: "Full Stack Developer",
+    company: "Freelance",
+    period: "dic 2026 - oggi",
+    text: "Applicazioni web, automazioni e strumenti che usano l'AI. Collaboro con Digitale Locale.",
+  },
   {
     role: "Junior Web & Software Developer",
     company: "GraphxStudio",
-    period: "ago 2026 - oggi",
-    text: "Siti, plugin e gestionali per i clienti dell'agenzia.",
-    points: [
-      "Sviluppo siti e strumenti web per i clienti, dalla progettazione alla messa online.",
-      "Plugin WordPress di prenotazioni per agriturismi e B&B, tool di prenotazione appuntamenti per saloni (Web Beauty) e prototipo di gestionale prenotazioni in Laravel, sviluppati con Claude Code.",
-      "Manutenzione e sicurezza di circa 30 siti WordPress; hosting, domini, DNS e SSL su Plesk e cPanel.",
-      "SEO on-page con Google Search Console, email marketing con Mailchimp, automazioni con WP-CLI e strumenti di IA.",
-    ],
+    period: "ago 2026 - dic 2026",
+    text: "Ho seguito circa 30 siti WordPress, tra hosting, sicurezza e SEO. Con Claude Code ho sviluppato strumenti di prenotazione per agriturismi e saloni.",
   },
   {
     role: "Data Entry Specialist",
@@ -47,7 +48,7 @@ export const education: { title: string; school?: string; period: string; text?:
     title: "Master in Web Development (Full Stack)",
     school: "Boolean",
     period: "lug 2025 - giu 2026",
-    text: "600 ore full-time: HTML, CSS, JavaScript, React, Node.js, Express, MySQL. Certificazione AI Coding Upskilling (ago 2026).",
+    text: "600 ore a tempo pieno, con JavaScript e React al centro. Certificazione AI Coding Upskilling ad agosto 2026.",
   },
   {
     title: "Diploma Tecnico Superiore in Automazione e Sistemi Meccatronici",
@@ -64,6 +65,6 @@ export const education: { title: string; school?: string; period: string; text?:
 export const languages = "Italiano (madrelingua), Inglese (B2)"
 
 export const outside: string[] = [
-  "Arbitro e assistente arbitrale AIA-FIGC dal 2018.",
-  "Un Bug al Giorno: brevi video animati in 3D su Instagram e TikTok, in cui racconto errori e buone abitudini dello sviluppo con Claude Code.",
+  "Nel weekend faccio l'assistente arbitrale AIA-FIGC. Ti abitua a decidere in fretta.",
+  "Un Bug al Giorno: brevi video animati su Instagram e TikTok, sugli errori di chi sviluppa.",
 ]

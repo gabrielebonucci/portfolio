@@ -21,22 +21,29 @@ test("works in order, agency works have no image", () => {
   expect(works.map((w) => w.slug)).toEqual([
     "cruscotto-post-vendita",
     "prenota-calcetto",
+    "regia",
     "barton-ai",
+    "motion-design",
+    "trankiliti-fc",
+    "campetto-dei-trankiliti",
     "web-hospitality",
     "gestionale-prenotazioni",
     "web-beauty",
-    "trankiliti-fc",
   ])
-  for (const w of works.filter((w) => w.kind === "agency")) expect(w.image).toBeUndefined()
+  for (const w of works.filter((w) => w.kind === "agency")) {
+    expect(w.image ?? w.phone ?? w.video, w.slug).toBeUndefined()
+  }
 })
 
-test("own works have a screenshot", () => {
-  for (const w of works.filter((w) => w.kind === "own")) expect(w.image, w.slug).toBeDefined()
+test("own works have a screenshot or a video", () => {
+  for (const w of works.filter((w) => w.kind === "own")) expect(w.image ?? w.video, w.slug).toBeDefined()
 })
 
 test("images exist", () => {
   for (const w of works) {
-    if (w.image) expect(fs.existsSync(path.join(process.cwd(), "public", w.image.src)), w.image.src).toBe(true)
+    for (const src of [w.image?.src, w.phone?.src, w.video?.src, w.video?.poster]) {
+      if (src) expect(fs.existsSync(path.join(process.cwd(), "public", src)), src).toBe(true)
+    }
   }
 })
 
@@ -53,6 +60,26 @@ test("honesty", () => {
   // The manager can't set the cancellation rules: a player can cancel until the hour starts
   expect(JSON.stringify(getService("prenota-calcetto")!.steps)).not.toContain("disdett")
   expect(JSON.stringify(getWork("cruscotto-post-vendita"))).toContain("settore automotive")
+})
+
+test("freelance today, GraphxStudio is over", () => {
+  expect(siteConfig.role).toBe("Full Stack Developer")
+  expect(experience.filter((e) => e.period.endsWith("oggi")).map((e) => e.company)).toEqual(["Freelance"])
+  expect(experience.find((e) => e.company === "GraphxStudio")?.period).toBe("ago 2026 - dic 2026")
+  // The introduction speaks about today: the agency belongs to the past
+  expect(bio[0]).toContain("freelance")
+  expect(bio[0]).toContain("Digitale Locale")
+  expect(bio[0].toLowerCase()).not.toMatch(/graphx|agenzia|junior/)
+})
+
+test("Gabriele does the work, not the agents", () => {
+  const all = JSON.stringify({ siteConfig, services, works, bio, experience, outside }).toLowerCase()
+  for (const bad of ["squadra di agenti", "miei agenti", "gli agenti"]) expect(all, bad).not.toContain(bad)
+})
+
+test("short copy: two sentences at most for each block", () => {
+  const blocks = [...bio, ...outside, ...experience.map((e) => e.text), ...education.map((e) => e.text ?? "")]
+  for (const text of blocks) expect(text.split(/[.!?](?:\s|$)/).filter(Boolean).length, text).toBeLessThanOrEqual(2)
 })
 
 test("back-end languages only under Claude Code", () => {

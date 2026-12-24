@@ -9,35 +9,38 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"
-const CV_SIZE = 62223 // compiled from docs/cv.tex
+const CV_SIZE = 59941 // compiled from docs/cv.tex
 const SITE_DOMAIN = "https://www.gabrielebonucci.com"
 const WHATSAPP = "https://wa.me/393661473344"
 const CV_SERVICE = "https://cv.gabrielebonucci.com"
 
 // Copied from lib/works.ts and lib/services.ts (an .mjs script can't import TS)
 const WORKS = {
+  regia: "Regia",
   "cruscotto-post-vendita": "Cruscotto Post-vendita",
+  "campetto-dei-trankiliti": "Campetto dei Trankiliti",
   "prenota-calcetto": "Prenota Calcetto",
+  "motion-design": "Motion design",
   "barton-ai": "Barton AI",
+  "trankiliti-fc": "Trankiliti FC",
   "web-hospitality": "Web Hospitality",
   "gestionale-prenotazioni": "Gestionale prenotazioni",
   "web-beauty": "Web Beauty",
-  "trankiliti-fc": "Trankiliti FC",
 }
 const AGENCY = ["web-hospitality", "gestionale-prenotazioni", "web-beauty"]
 const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 
 const REQUIRED = {
-  "/": ["Junior web developer.", "Scrivimi su WhatsApp", "Guarda i lavori", "Prenota Calcetto", "Cruscotto Post-vendita", "gabriele bonucci"],
+  "/": ["Raccontami la tua idea", "Guarda i lavori", "Regia", "Prenota Calcetto", "Cruscotto Post-vendita", "Gabriele Bonucci"],
   "/servizi/prenota-calcetto": ["È online con un campo di prova e cerco il primo gestore", "Parliamone su WhatsApp"],
-  "/lavori": Object.values(WORKS),
+  "/lavori": [...Object.values(WORKS), "da GraphxStudio", "da agosto a dicembre 2026"],
   ...Object.fromEntries(
     Object.entries(WORKS).map(([slug, title]) => [
       `/lavori/${slug}`,
       [title, ...(AGENCY.includes(slug) ? [AGENCY_LABEL] : []), ...(slug === "cruscotto-post-vendita" ? ["settore automotive"] : [])],
     ]),
   ),
-  "/chi-sono": ["GraphxStudio", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Progetti sviluppati con Claude Code"],
+  "/chi-sono": ["freelance", "Digitale Locale", "dic 2026 - oggi", "GraphxStudio", "ago 2026 - dic 2026", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Progetti sviluppati con Claude Code"],
   "/privacy": ["Vercel"],
 }
 const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
@@ -51,6 +54,8 @@ const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolfli
   "netlify",
   // The template the repo started from (its manifest and logo)
   "eincode", "ehsan",
+  // Freelance since December 2026: the job at GraphxStudio is over
+  "junior web developer", "ago 2026 - oggi", "lavoro da graphxstudio", "lavoro in agenzia da",
   // Agency works have no official clients to point to (Web Hospitality) or are internal (Gestionale)
   "lavoro fatto per i clienti dell"]
 const PRIVATE_REPO = /github\.com\/gabrielebonucci\/(barton-ai-platform|gestionale-prenotazioni-agriturismo|gestione-prenotazioni)\b/
@@ -157,6 +162,7 @@ check("lib/i18n.tsx removed", !fs.existsSync(path.join(root, "lib/i18n.tsx")))
   if (cv) {
     const bad = ["booking.com", "build vs buy", "back-end e database", "integrazioni in php"].filter((b) => cv.includes(b))
     check("cv.pdf has no forbidden text", bad.length === 0, bad.join(", "))
+    check("cv.pdf does not say he still works at GraphxStudio", !/oggi in agenzia da graphxstudio|ago 2026 - oggi/.test(cv), "update docs/cv.tex, public/cv.pdf and CV_SIZE")
     check("cv.pdf lists Node, PHP and Laravel under Claude Code", /progetti sviluppati con claude code: node\.js, express\.js, php, composer, laravel/.test(cv))
   }
 }
@@ -177,7 +183,8 @@ async function live() {
     for (const n of needles) check(`${route} contains "${n}"`, text.includes(n))
     // The h1 as search engines read it (tags dropped, no space added): words must not run together
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
-    if (route === "/") check(`/ h1 reads "Junior web developer."`, h1 === "Junior web developer.", h1 ?? "no h1")
+    if (route === "/") check(`/ h1 reads "Costruisco piattaforme e soluzioni AI."`, h1 === "Costruisco piattaforme e soluzioni AI.", h1 ?? "no h1")
+    check(`${route} has one h1`, (html.match(/<h1[\s>]/g) ?? []).length === 1)
     // A page that sets its own openGraph replaces the layout's, image included
     const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]
     const ogSized = /<meta property="og:image:width" content="\d+"\/>/.test(html) && /<meta property="og:image:height" content="\d+"\/>/.test(html)

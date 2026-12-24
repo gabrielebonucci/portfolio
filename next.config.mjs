@@ -19,8 +19,8 @@ const nextConfig = {
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog/:slug*", destination: "/", permanent: true },
       { source: "/workbench", destination: "/", permanent: true },
-      { source: "/servizi/assistente-whatsapp", destination: "/#servizi", permanent: true },
-      { source: "/servizi/automazioni", destination: "/#servizi", permanent: true },
+      { source: "/servizi/assistente-whatsapp", destination: "/#cosa-faccio", permanent: true },
+      { source: "/servizi/automazioni", destination: "/#cosa-faccio", permanent: true },
     ]
   },
 }
