@@ -30,7 +30,7 @@ npm run check       # in un altro terminale: pagine, testi vietati, redirect, co
 - `lib/site-config.ts`: contatti, titolo, descrizione e l'interruttore del Servizio CV (vedi sotto).
 - `lib/works.ts`: i lavori. **Per aggiungere un lavoro basta aggiungere un elemento all'array**: elenco, pagina e sitemap si aggiornano da soli. Gli screenshot vanno in `public/lavori/`. Se aggiungi un lavoro, aggiungilo anche a `WORKS` in `scripts/check-site.mjs`.
 - `lib/about.ts`: la pagina "Chi sono".
-- `docs/cv.tex`: il sorgente di `public/cv.pdf`. Dopo una modifica compila con `lualatex cv.tex`, copia il PDF in `public/` e aggiorna `CV_SIZE` in `scripts/check-site.mjs`.
+- `docs/cv/cv.html`: il sorgente di `public/cv.pdf`, una pagina A4. Dopo una modifica stampalo in PDF con Chrome (`chrome --headless=new --no-pdf-header-footer --print-to-pdf=cv.pdf docs/cv/cv.html`), copia il PDF in `public/` e aggiorna `CV_SIZE` in `scripts/check-site.mjs`.
 - `app/globals.css`: colori (un solo blu), grana, animazioni. Con "riduci movimento" attivo tutto resta fermo.
 
 ## Accendere il Servizio CV

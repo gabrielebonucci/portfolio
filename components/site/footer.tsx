@@ -21,7 +21,6 @@ export function Footer() {
         {[
           ["LinkedIn", siteConfig.linkedin],
           ["GitHub", siteConfig.github],
-          ["Instagram", siteConfig.instagram],
         ].map(([label, href]) => (
           <li key={label}>
             <a href={href} {...external} className="inline-flex min-h-11 items-center"><span className="link">{label}</span></a>

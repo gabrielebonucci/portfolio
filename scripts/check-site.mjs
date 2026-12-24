@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"
-const CV_SIZE = 59941 // compiled from docs/cv.tex
+const CV_SIZE = 49375 // printed from docs/cv/cv.html
 const SITE_DOMAIN = "https://www.gabrielebonucci.com"
 const WHATSAPP = "https://wa.me/393661473344"
 const CV_SERVICE = "https://cv.gabrielebonucci.com"
@@ -40,7 +40,7 @@ const REQUIRED = {
       [title, ...(AGENCY.includes(slug) ? [AGENCY_LABEL] : []), ...(slug === "cruscotto-post-vendita" ? ["settore automotive"] : [])],
     ]),
   ),
-  "/chi-sono": ["freelance", "Digitale Locale", "dic 2026 - oggi", "GraphxStudio", "ago 2026 - dic 2026", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Progetti sviluppati con Claude Code"],
+  "/chi-sono": ["freelance", "Digitale Locale", "dic 2026 - oggi", "GraphxStudio", "ago 2026 - dic 2026", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV"],
   "/privacy": ["Vercel"],
 }
 const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
@@ -160,10 +160,10 @@ check("lib/i18n.tsx removed", !fs.existsSync(path.join(root, "lib/i18n.tsx")))
     console.log("SKIP cv.pdf text: pdftotext not found")
   }
   if (cv) {
-    const bad = ["booking.com", "build vs buy", "back-end e database", "integrazioni in php"].filter((b) => cv.includes(b))
+    const bad = ["booking.com", "build vs buy", "back-end e database", "integrazioni in php", "meccatron", "bug al giorno"].filter((b) => cv.includes(b))
     check("cv.pdf has no forbidden text", bad.length === 0, bad.join(", "))
-    check("cv.pdf does not say he still works at GraphxStudio", !/oggi in agenzia da graphxstudio|ago 2026 - oggi/.test(cv), "update docs/cv.tex, public/cv.pdf and CV_SIZE")
-    check("cv.pdf lists Node, PHP and Laravel under Claude Code", /progetti sviluppati con claude code: node\.js, express\.js, php, composer, laravel/.test(cv))
+    check("cv.pdf does not say he still works at GraphxStudio", !/oggi in agenzia da graphxstudio|ago 2026 - oggi/.test(cv), "update docs/cv/cv.html, public/cv.pdf and CV_SIZE")
+    check("cv.pdf lists Node, PHP and Laravel under Claude Code", /progetti sviluppati con claude code: node\.js, express, php, laravel/.test(cv))
   }
 }
 

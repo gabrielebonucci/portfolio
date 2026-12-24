@@ -14,8 +14,6 @@ export const siteConfig = {
   cvUrl: "/cv.pdf",
   github: "https://github.com/gabrielebonucci",
   linkedin: "https://linkedin.com/in/gabriele-bonucci-5334201b1",
-  instagram: "https://www.instagram.com/unbugalgiorno/",
-  instagramHandle: "@unbugalgiorno",
 } as const
 
 // The CV service has its own site. The switch is OFF because cv.gabrielebonucci.com is not connected yet:

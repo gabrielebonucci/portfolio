@@ -4,7 +4,7 @@ import { expect, test } from "vitest"
 import { cvService, siteConfig, whatsappUrl } from "@/lib/site-config"
 import { getService, services } from "@/lib/services"
 import { getWork, works } from "@/lib/works"
-import { bio, education, experience, outside, skills } from "@/lib/about"
+import { bio, education, experience, outside } from "@/lib/about"
 
 test("whatsappUrl", () => {
   expect(whatsappUrl()).toBe("https://wa.me/393661473344")
@@ -48,7 +48,7 @@ test("images exist", () => {
 })
 
 test("honesty", () => {
-  const all = JSON.stringify({ siteConfig, cvService, services, works, bio, skills, experience, education, outside }).toLowerCase()
+  const all = JSON.stringify({ siteConfig, cvService, services, works, bio, experience, education, outside }).toLowerCase()
   for (const bad of ["assistente whatsapp", "assistenti whatsapp", "vercel.app", "booking.com", "15 minuti", "ambrosi", "boolflix", "partita iva", "p.iva", "€"]) {
     expect(all, bad).not.toContain(bad)
   }
@@ -82,9 +82,7 @@ test("short copy: two sentences at most for each block", () => {
   for (const text of blocks) expect(text.split(/[.!?](?:\s|$)/).filter(Boolean).length, text).toBeLessThanOrEqual(2)
 })
 
-test("back-end languages only under Claude Code", () => {
-  const withClaude = "Progetti sviluppati con Claude Code"
-  for (const name of ["Node.js", "Express", "PHP", "Laravel"]) {
-    expect(skills.filter((s) => s.items.includes(name)).map((s) => s.title), name).toEqual([withClaude])
-  }
+test("back-end languages are never listed as his own skills", () => {
+  const about = JSON.stringify({ bio, experience, education, outside })
+  for (const name of ["Node.js", "Express", "PHP", "Laravel"]) expect(about, name).not.toContain(name)
 })
