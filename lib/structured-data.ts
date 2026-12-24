@@ -33,9 +33,5 @@ export function generatePersonStructuredData() {
       addressRegion: 'Umbria',
       addressCountry: 'IT',
     },
-    worksFor: {
-      '@type': 'Organization',
-      name: siteConfig.employer,
-    },
   }
 }

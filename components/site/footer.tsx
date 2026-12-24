@@ -6,49 +6,38 @@ const external = { target: "_blank", rel: "noopener noreferrer" } as const
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-fg">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 pt-12 sm:px-8 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">Raccontami cosa ti serve.</p>
-          <ul className="mono mt-6 flex flex-wrap gap-x-6 gap-y-3">
-            <li>
-              <a href={`mailto:${siteConfig.email}`} className="underline-offset-4 hover:underline">
-                {siteConfig.email}
-              </a>
-            </li>
-            <li>
-              <a href={siteConfig.linkedin} {...external} className="underline-offset-4 hover:underline">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={siteConfig.github} {...external} className="underline-offset-4 hover:underline">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={siteConfig.instagram} {...external} className="underline-offset-4 hover:underline">
-                {siteConfig.instagramHandle}
-              </a>
-            </li>
-            <li>
-              <Link href="/privacy" className="underline-offset-4 hover:underline">
-                Privacy
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <WhatsAppButton className="self-start md:self-auto" />
+    <footer className="wrap relative overflow-clip pt-24 sm:pt-36">
+      <h2 className="h-section lines max-w-5xl">
+        <span><span>Hai un&apos;idea grande?</span></span>
+        <span><span>Costruiamola.</span></span>
+      </h2>
+      <div className="mt-10 flex flex-wrap items-center gap-4">
+        <WhatsAppButton />
+        <a href={`mailto:${siteConfig.email}`} className="btn lens [--r:99px]">
+          {siteConfig.email}
+        </a>
       </div>
-      {/* Giant name: sized in vw so it always fits the width */}
+      <ul className="mt-20 flex flex-wrap gap-x-8 gap-y-1 text-lg font-medium">
+        {[
+          ["LinkedIn", siteConfig.linkedin],
+          ["GitHub", siteConfig.github],
+          ["Instagram", siteConfig.instagram],
+        ].map(([label, href]) => (
+          <li key={label}>
+            <a href={href} {...external} className="inline-flex min-h-11 items-center"><span className="link">{label}</span></a>
+          </li>
+        ))}
+        <li>
+          <Link href="/privacy" className="inline-flex min-h-11 items-center"><span className="link">Privacy</span></Link>
+        </li>
+      </ul>
+      {/* Giant name, sized in vw so it always fits the width */}
       <p
         aria-hidden="true"
-        className="mt-10 whitespace-nowrap px-2 text-center text-[12.6vw] font-extrabold leading-[0.8] tracking-[-0.06em] select-none sm:px-4"
-        style={{ marginBottom: "-0.12em" }}
+        className="mt-6 -mb-[0.13em] whitespace-nowrap bg-gradient-to-b from-white to-[#7d8bff] bg-clip-text pr-[0.06em] text-center text-[min(12.1vw,11.4rem)] font-extrabold leading-[0.95] tracking-[-0.06em] text-transparent select-none"
       >
-        gabriele bonucci
+        Gabriele Bonucci
       </p>
-      <p className="sr-only">gabriele bonucci</p>
     </footer>
   )
 }

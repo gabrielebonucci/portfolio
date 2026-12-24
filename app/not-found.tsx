@@ -1,21 +1,18 @@
 import Link from "next/link"
-import { WhatsAppButton } from "@/components/site/whatsapp-button"
+import { GlassTitle } from "@/components/inner/glass-title"
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-4 sm:px-8">
-      <p className="mono">Errore 404</p>
-      <h1 className="mt-4 text-[clamp(3rem,10vw,7rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
-        Questa pagina non esiste.
-      </h1>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center rounded-full border-2 border-fg px-6 py-3 font-semibold"
-        >
-          Torna alla home
-        </Link>
-        <WhatsAppButton />
+    <main className="wrap flex min-h-svh flex-col justify-end pb-10 pt-36 sm:pb-14">
+      <GlassTitle lines={["Questa pagina", "non esiste."]} />
+      <div className="mt-8 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between">
+        <p className="enter max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl">
+          Forse l&apos;indirizzo è cambiato, oppure c&apos;è una lettera di troppo.
+        </p>
+        <div className="enter flex flex-wrap gap-3">
+          <Link href="/" className="btn btn-solid">Torna alla home</Link>
+          <Link href="/lavori" className="btn lens [--r:99px]">Guarda i lavori</Link>
+        </div>
       </div>
     </main>
   )

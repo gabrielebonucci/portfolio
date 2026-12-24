@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { GlassTitle } from "@/components/inner/glass-title"
 import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -18,11 +19,7 @@ const sections = [
   },
   {
     title: "Cookie e statistiche",
-    text: "Il sito non usa cookie di profilazione e non raccoglie statistiche delle visite. La demo ricorda nel tuo browser solo quanti messaggi hai mandato oggi, per rispettare il limite giornaliero.",
-  },
-  {
-    title: "La demo dell'assistente",
-    text: "La chat del Bar Gelsomino è una demo con un locale inventato. I messaggi che scrivi vengono mandati a Groq, il servizio che genera le risposte con l'AI, e il sito non li salva. Le prenotazioni sono simulate: non arrivano a nessuno. Per questo nella demo non scrivere dati personali.",
+    text: "Il sito non usa cookie di profilazione e non raccoglie statistiche delle visite.",
   },
   {
     title: "Quando mi scrivi",
@@ -32,14 +29,16 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-24 pt-10 sm:px-8 lg:pt-16">
-      <h1 className="text-[clamp(3rem,9vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">Privacy</h1>
-      <p className="mt-6 text-xl font-medium leading-snug">Cosa passa da questo sito e dove va, detto semplice.</p>
-      <div className="mt-14 space-y-10">
+    <main className="wrap pt-36 sm:pt-48">
+      <GlassTitle lines={["Privacy"]} />
+      <p className="enter mt-8 max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl">
+        Cosa passa da questo sito e dove va, detto semplice.
+      </p>
+      <div className="pane mt-14 space-y-10 p-7 [--r:clamp(1.75rem,3vw,2.75rem)] sm:mt-20 sm:space-y-14 sm:p-12 lg:p-16">
         {sections.map((s) => (
-          <section key={s.title}>
-            <h2 className="mono border-b border-fg pb-3">{s.title}</h2>
-            <p className="mt-4 text-lg leading-relaxed">{s.text}</p>
+          <section key={s.title} className="grid gap-x-12 gap-y-3 lg:grid-cols-[5fr_7fr]">
+            <h2 className="h-card">{s.title}</h2>
+            <p className="max-w-[42rem] text-pretty text-lg font-medium leading-relaxed [overflow-wrap:anywhere] sm:text-xl sm:leading-relaxed">{s.text}</p>
           </section>
         ))}
       </div>

@@ -1,0 +1,20 @@
+/* From a list to a work: the picture you clicked flies into its place on the new page.
+   The names are given by zoom-link.tsx; browsers without view transitions just open the page. */
+::view-transition-group(shot) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  z-index: 2;
+}
+::view-transition-old(shot),
+::view-transition-new(shot) {
+  /* Short, so the two pictures are never seen one over the other for long */
+  animation-duration: 0.22s;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
