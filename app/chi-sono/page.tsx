@@ -5,11 +5,11 @@ import { GlassTitle } from "@/components/inner/glass-title"
 import motion from "@/components/inner/motion.module.css"
 import { Statement } from "@/components/inner/words"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
-import { bio, education, experience, languages, outside, skills } from "@/lib/about"
+import { bio, education, experience, outside } from "@/lib/about"
 import { ogImage, siteConfig } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
-const description = "Gabriele Bonucci, sviluppatore full stack freelance di Spoleto. La mia storia, dove ho lavorato, cosa uso e il CV."
+const description = "Gabriele Bonucci, sviluppatore full stack freelance di Spoleto. La mia storia, dove ho lavorato, dove ho studiato e il CV."
 
 export const metadata: Metadata = {
   title: "Chi sono",
@@ -65,20 +65,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section aria-labelledby="competenze" className="wrap pt-28 sm:pt-44">
-        <div className={cn(motion.flip, "milk rounded-[clamp(1.75rem,3vw,2.75rem)] p-7 shadow-[0_40px_90px_-30px_rgb(2_3_30/.9)] sm:p-12 lg:p-16")}>
-          <h2 id="competenze" className="h-section">Cosa uso</h2>
-          <dl className="mt-10 grid gap-x-16 gap-y-9 sm:mt-14 md:grid-cols-2">
-            {[...skills, { title: "Lingue", items: languages }].map((s) => (
-              <div key={s.title}>
-                <dt className="text-2xl font-bold leading-tight tracking-[-0.03em] text-blue">{s.title}</dt>
-                <dd className="mt-2 text-pretty text-lg font-medium leading-snug">{s.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </section>
 
       <section aria-labelledby="formazione" className="wrap pt-28 sm:pt-44">

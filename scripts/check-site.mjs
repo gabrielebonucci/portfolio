@@ -40,7 +40,7 @@ const REQUIRED = {
       [title, ...(AGENCY.includes(slug) ? [AGENCY_LABEL] : []), ...(slug === "cruscotto-post-vendita" ? ["settore automotive"] : [])],
     ]),
   ),
-  "/chi-sono": ["freelance", "Digitale Locale", "dic 2026 - oggi", "GraphxStudio", "ago 2026 - dic 2026", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno", "Progetti sviluppati con Claude Code"],
+  "/chi-sono": ["freelance", "Digitale Locale", "dic 2026 - oggi", "GraphxStudio", "ago 2026 - dic 2026", "AgriEuro", "Boolean", "ITS Umbria Academy", "Scarica il CV", "@unbugalgiorno"],
   "/privacy": ["Vercel"],
 }
 const FORBIDDEN = ["booking.com", "15 minuti", "15 minutes", "ambrosi", "boolflix", "partita iva", "p.iva", "francese", "spagnolo", "terminal://", "workbench", "scanlines", "cursor-glow", "_vercel/insights", "gsk_", "groq_api_key",
