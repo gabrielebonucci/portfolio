@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="wrap relative overflow-clip pt-24 sm:pt-36">
       <h2 className="h-section lines max-w-5xl">
-        <span><span>Hai un&apos;idea grande?</span></span>
+        <span><span>Hai un&apos;idea in testa?</span></span>
         <span><span>Costruiamola.</span></span>
       </h2>
       <div className="mt-10 flex flex-wrap items-center gap-4">

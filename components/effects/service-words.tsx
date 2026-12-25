@@ -6,7 +6,7 @@ import { useReducedMotion } from "motion/react"
 import { useLive } from "./use-live"
 
 const ParticleMorph = dynamic(() => import("./vendor/particle-morph").then((m) => m.ParticleMorph), { ssr: false })
-const words = ["Agenti AI", "Automazioni", "Piattaforme", "App e siti"]
+const words = ["Software", "App e siti", "Automazioni", "Video"]
 
 // The services, one at a time, written with dots. The same words are real text in the cards below.
 export function ServiceWords({ className }: { className?: string }) {

@@ -121,7 +121,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const work = getWork((await params).slug)
   if (!work) notFound()
   // Own works lead to own works: the agency ones are reached from the bottom of /lavori
-  const others = work.kind === "own" ? works.filter((w) => w.kind === "own") : works
+  const others = work.kind === "own" ? works.filter((w) => w.kind === "own" && !w.unlisted) : works.filter((w) => !w.unlisted)
   const next = others[(others.indexOf(work) + 1) % others.length]
   const service = services.find((s) => s.workSlug === work.slug)
   const tools = work.stack.filter((t) => t !== "Claude Code")
@@ -131,13 +131,13 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
       <Opening work={work} />
 
       <section aria-labelledby="problema" className="wrap pt-28 sm:pt-44" data-dark>
-        <h2 id="problema" className="h-card">Il problema</h2>
+        <h2 id="problema" className="h-card">Perché l&apos;ho fatto</h2>
         <Statement text={work.problem} className="mt-6" />
       </section>
 
       <section className="wrap grid gap-5 pt-20 sm:pt-28 lg:grid-cols-12">
         <div className="lift pane glow relative p-7 [--r:clamp(1.75rem,3vw,2.75rem)] sm:p-12 lg:col-span-8 lg:p-14">
-          <h2 className="h-card">Cosa ho fatto</h2>
+          <h2 className="h-card">Cosa fa</h2>
           <p className="mt-6 max-w-[42rem] text-pretty text-lg font-medium leading-relaxed sm:text-xl sm:leading-relaxed">{work.did}</p>
           {service && (
             <Link href={`/servizi/${service.slug}`} className="btn lens mt-9 whitespace-normal text-center [--r:99px]">
@@ -146,7 +146,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           )}
         </div>
         <div className="lift p-7 sm:p-12 lg:col-span-4 lg:self-end lg:p-10">
-          <h2 className="h-card">Con cosa</h2>
+          <h2 className="h-card">Fatto con</h2>
           {tools.length > 0 && (
             <ul className="mt-5 text-2xl font-semibold leading-snug tracking-[-0.02em]">
               {tools.map((t) => <li key={t}>{t}</li>)}
@@ -155,7 +155,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           {work.withClaudeCode && <p className="mt-5 text-lg text-fg-soft">Sviluppato con Claude Code.</p>}
         </div>
         <div className={cn(motion.flip, "milk rounded-[clamp(1.75rem,3vw,2.75rem)] p-7 shadow-[0_40px_90px_-30px_rgb(2_3_30/.9)] sm:p-12 lg:col-span-9 lg:col-start-4 lg:p-14")}>
-          <h2 className="h-card">Cosa ho imparato</h2>
+          <h2 className="h-card">Cosa ci ho capito</h2>
           <p className="mt-6 max-w-[46rem] text-pretty text-xl font-medium leading-snug sm:text-2xl">{work.learned}</p>
         </div>
       </section>
