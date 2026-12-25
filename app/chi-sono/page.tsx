@@ -9,7 +9,7 @@ import { bio, education, experience, outside } from "@/lib/about"
 import { ogImage, siteConfig } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
-const description = "Gabriele Bonucci, sviluppatore full stack freelance di Spoleto. La mia storia, dove ho lavorato, dove ho studiato e il CV."
+const description = "Gabriele Bonucci, sviluppatore full stack freelance. Dove ho lavorato, dove ho studiato e il CV da scaricare."
 
 export const metadata: Metadata = {
   title: "Chi sono",

@@ -7,7 +7,7 @@ export default function NotFound() {
       <GlassTitle lines={["Questa pagina", "non esiste."]} />
       <div className="mt-8 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between">
         <p className="enter max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl">
-          Forse l&apos;indirizzo è cambiato, oppure c&apos;è una lettera di troppo.
+          O l&apos;ho spostata io, o c&apos;è una lettera di troppo nell&apos;indirizzo.
         </p>
         <div className="enter flex flex-wrap gap-3">
           <Link href="/" className="btn btn-solid">Torna alla home</Link>

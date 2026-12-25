@@ -8,10 +8,14 @@ export function About() {
         <div className="relative z-10 flex flex-col justify-center p-7 sm:p-12 lg:p-16">
           <h2 id="chi-sono" className="h-section">Ciao, sono Gabriele.</h2>
           <p className="mt-7 max-w-lg text-lg font-medium leading-snug sm:text-xl">
-            Sviluppatore full stack freelance, di Spoleto. Collaboro con Digitale Locale, dove coordino la parte tecnica dei
-            progetti. Seguo un lavoro dall&apos;inizio alla fine e provo tutto prima di metterlo online.
+            Per un anno e mezzo ho compilato schede prodotto a mano. Adesso i lavori così li faccio fare al computer.
           </p>
-          <p className="mt-5 max-w-lg text-lg font-medium leading-snug sm:text-xl">Nel weekend faccio l&apos;assistente arbitrale.</p>
+          <p className="mt-5 max-w-lg text-lg font-medium leading-snug sm:text-xl">
+            Sono uno sviluppatore full stack freelance e coordino la parte tecnica dei progetti di Digitale Locale, a Foligno.
+          </p>
+          <p className="mt-5 max-w-lg text-lg font-medium leading-snug sm:text-xl">
+            Nel weekend faccio il guardalinee, quindi alle lamentele sono abituato. Scrivimi tranquillo.
+          </p>
           <Link href="/chi-sono" className="btn lens mt-10 self-start [--r:99px]">La mia storia e il CV</Link>
         </div>
         <div className="relative min-h-[88vw] sm:min-h-[36rem] lg:min-h-0">

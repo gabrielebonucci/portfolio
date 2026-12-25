@@ -3,9 +3,9 @@
 
 // The first paragraph stands on the glass beside the portrait
 export const bio: [string, ...string[]] = [
-  "Sviluppatore full stack freelance, di Spoleto. Collaboro con Digitale Locale, a Foligno: coordino la parte tecnica dei progetti e ne sviluppo una parte.",
-  "Prima un diploma tecnico e un anno e mezzo di data entry. Poi un Master per diventare sviluppatore e il lavoro in agenzia.",
-  "Progetto, sviluppo e provo tutto prima di metterlo online. Uso l'AI per andare più veloce, ma il codice lo leggo sempre.",
+  "Sono uno sviluppatore full stack freelance. Con Digitale Locale, a Foligno, coordino la parte tecnica dei progetti e una parte la sviluppo io.",
+  "Per un anno e mezzo ho compilato schede prodotto a mano. Poi ho fatto un Master per diventare sviluppatore e ho lavorato in agenzia.",
+  "Uso l'AI per andare più veloce, ma il codice lo leggo sempre. Online va solo quello che ho provato.",
 ]
 
 export const experience: { role: string; company: string; period: string; text: string }[] = [
@@ -55,5 +55,5 @@ export const education: { title: string; school?: string; period: string; text?:
 ]
 
 export const outside: string[] = [
-  "Nel weekend faccio l'assistente arbitrale AIA-FIGC. Ti abitua a decidere in fretta.",
+  "Nel weekend faccio il guardalinee, assistente arbitrale AIA-FIGC. Alle lamentele sono abituato, quindi scrivimi tranquillo.",
 ]

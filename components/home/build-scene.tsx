@@ -8,10 +8,10 @@ import { ArrowUp, Check, Code2, Compass, Rocket, ShieldCheck } from "lucide-reac
 const REQUEST = "ho un'idea, la costruiamo?"
 
 const steps = [
-  { title: "Mi racconti l'idea", text: "Anche in una frase. Partiamo da cosa deve succedere, non dalla tecnologia." },
-  { title: "La divido in pezzi", text: "Ogni pezzo si vede e si prova da solo, così sai sempre a che punto siamo." },
-  { title: "Li monto insieme", text: "Clienti, ordini, agenda, pagamenti: tutto in un posto solo." },
-  { title: "Ed è online", text: "Sul computer e in tasca, pronta da usare." },
+  { title: "Mi racconti l'idea", text: "Basta una frase, anche scritta male. Alla parte tecnica ci penso io." },
+  { title: "La divido in pezzi", text: "Ogni pezzo lo vedi e lo provi mentre nasce. Se non ti convince, si cambia subito." },
+  { title: "Li monto insieme", text: "Qui i pezzi diventano una cosa sola. La tua, con dentro quello che ti serve." },
+  { title: "Ed è online", text: "La apri dal computer o dal telefono e la usi." },
 ]
 
 const agents = [
@@ -22,11 +22,11 @@ const agents = [
 ]
 
 const modules = [
-  { name: "Ordini", box: "col-span-2", from: [-70, -60, 520, 30], shape: "line" },
-  { name: "Clienti", box: "", from: [80, -70, 640, -34], shape: "bars" },
+  { name: "Prenotazioni", box: "col-span-2", from: [-70, -60, 520, 30], shape: "line" },
+  { name: "Messaggi", box: "", from: [80, -70, 640, -34], shape: "bars" },
   { name: "Agenda", box: "", from: [-90, 60, 700, 26], shape: "days" },
   { name: "Pagamenti", box: "", from: [10, 90, 560, -20], shape: "wave" },
-  { name: "Rapporti", box: "", from: [90, 70, 760, -30], shape: "bars2" },
+  { name: "Numeri", box: "", from: [90, 70, 760, -30], shape: "bars2" },
 ] as const
 
 function Shape({ kind }: { kind: (typeof modules)[number]["shape"] }) {
@@ -189,7 +189,7 @@ export function BuildScene() {
   }, [])
 
   return (
-    <section ref={ref} className="relative h-[580svh]" aria-label="Come nasce una piattaforma" data-dark>
+    <section ref={ref} className="relative h-[580svh]" aria-label="Come nasce un progetto" data-dark>
       <div className="sticky top-0 grid h-svh grid-rows-[auto_1fr] overflow-clip lg:grid-cols-[minmax(20rem,30%)_1fr] lg:grid-rows-1">
         <div data-p="words" className="wrap z-10 flex flex-col justify-end pt-28 lg:justify-center lg:pr-0 lg:pt-0">
           <div className="grid">
@@ -238,7 +238,7 @@ export function BuildScene() {
                 ))}
               </div>
               <div className="flex flex-1 flex-col py-[3%] pr-[3%] [transform-style:preserve-3d]">
-                <p className="pb-[2%] text-[clamp(1rem,2.3cqw,1.7rem)] font-bold tracking-[-0.035em]">La tua azienda</p>
+                <p className="pb-[2%] text-[clamp(1rem,2.3cqw,1.7rem)] font-bold tracking-[-0.035em]">La tua idea</p>
                 <div className="grid flex-1 grid-cols-3 grid-rows-2 gap-[2.4%] [transform-style:preserve-3d]">
                   {modules.map((m) => (
                     <div key={m.name} data-p="module" className={`relative overflow-hidden rounded-[16px] bg-[linear-gradient(155deg,#4652e8,#232c9f)] shadow-[inset_0_0_0_1px_rgb(255_255_255/.14),inset_1px_1px_0_rgb(255_255_255/.3),0_20px_40px_-16px_rgb(3_5_40/.7)] opacity-0 ${m.box}`}>

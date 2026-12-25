@@ -6,7 +6,7 @@ import { WorkSheet } from "@/components/inner/work-sheet"
 import { ogImage, siteConfig } from "@/lib/site-config"
 import { works } from "@/lib/works"
 
-const description = "Piattaforme, app e strumenti AI fatti da Gabriele Bonucci, sviluppatore full stack di Spoleto."
+const description = "Software, app, giochi e video fatti da Gabriele Bonucci, sviluppatore full stack freelance."
 
 export const metadata: Metadata = {
   title: "Lavori",
@@ -23,7 +23,7 @@ export default function WorksPage() {
       <section className="wrap pt-36 sm:pt-48">
         <GlassTitle lines={["Lavori"]} />
         <p className="enter mt-8 max-w-xl text-balance text-xl font-medium leading-snug sm:text-2xl">
-          Di ognuno racconto il problema, cosa ho fatto e cosa ho imparato.
+          C&apos;è un gestionale, un gioco, un&apos;app per Windows. Per ognuno ti dico perché l&apos;ho fatto e cosa ci ho capito.
         </p>
       </section>
 
@@ -41,7 +41,7 @@ export default function WorksPage() {
           <span><span>da GraphxStudio.</span></span>
         </h2>
         <p className="mt-7 max-w-xl text-lg font-medium leading-snug sm:text-xl">
-          Ci ho lavorato da agosto a dicembre 2026. Questi li racconto solo a parole.
+          Ci ho lavorato da agosto a dicembre 2026. Le schermate non sono mie da mostrare, quindi te li racconto e basta.
         </p>
         <ul className="mt-12 sm:mt-16">
           {agency.map((w) => (

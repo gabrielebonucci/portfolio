@@ -28,9 +28,9 @@ export const services: Service[] = [
     slug: "prenota-calcetto",
     number: "01",
     name: "Prenota Calcetto",
-    line: "Il campo si prenota da solo, senza chat infinite.",
+    line: "I giocatori prenotano il campo dal telefono e tu la sera guardi la partita.",
     problem:
-      "Le prenotazioni arrivano su WhatsApp a tutte le ore, qualcuno disdice all'ultimo e alla fine devi rincorrere chi non ha pagato la sua quota.",
+      "Le prenotazioni arrivano su WhatsApp a tutte le ore. Uno disdice all'ultimo, un altro la quota te la deve ancora.",
     steps: [
       {
         title: "Il giocatore apre il link del centro",
