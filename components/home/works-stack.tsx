@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { Cubes } from "@/components/effects/cubes"
 import { works, type Work } from "@/lib/works"
 
 function Shot({ work }: { work: Work }) {
@@ -36,7 +37,8 @@ function Shot({ work }: { work: Work }) {
 export function WorksStack() {
   const own = works.filter((w) => w.onHome)
   return (
-    <section aria-labelledby="lavori" className="wrap pt-28 sm:pt-40" data-dark>
+    <section aria-labelledby="lavori" className="wrap relative isolate pb-28 pt-28 sm:pb-40 sm:pt-40" data-dark>
+      <Cubes />
       <h2 id="lavori" className="h-section lines max-w-5xl">
         <span><span>Le cose che</span></span>
         <span><span>ho costruito.</span></span>
