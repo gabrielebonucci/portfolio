@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
+import { GbMark, MetalLogo } from "@/components/effects/metal-logo"
 import { siteConfig } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 import { WhatsAppButton } from "./whatsapp-button"
@@ -46,13 +47,23 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      {/* On a wide screen the logo has the corner to itself, until the page starts moving; on a phone it sits in the strip */}
+      <Link
+        href="/"
+        aria-hidden="true"
+        tabIndex={-1}
+        className={cn("absolute left-(--edge) top-3 hidden transition-opacity duration-300 lg:block", moved && "pointer-events-none opacity-0")}
+      >
+        <MetalLogo className="w-[5.5rem]" />
+      </Link>
       <nav
         aria-label="Principale"
         data-moved={moved || undefined}
         onFocus={() => setAway(false)}
-        className={cn("bar lens mx-auto flex max-w-3xl items-center justify-between gap-2 py-1.5 pl-6 pr-1.5", away && !open && "-translate-y-28")}
+        className={cn("bar lens mx-auto flex max-w-3xl items-center justify-between gap-2 py-1.5 pl-3 pr-1.5 lg:pl-6", away && !open && "-translate-y-28")}
       >
-        <Link href="/" onClick={close} className="py-3 text-[1.05rem] font-bold tracking-[-0.03em]">
+        <Link href="/" onClick={close} className="flex items-center gap-2.5 py-1 text-[1.05rem] font-bold tracking-[-0.03em] lg:py-3">
+          <GbMark className="w-11 lg:hidden" />
           {siteConfig.name}
         </Link>
         <div ref={links} className="relative hidden items-center md:flex" onPointerLeave={() => slideTo(null)}>

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { MetalLogo } from "@/components/effects/metal-logo"
 import { WhatsAppButton } from "@/components/site/whatsapp-button"
 
 const lines = ["Costruisco", "piattaforme e", "soluzioni AI."]
@@ -7,7 +6,6 @@ const lines = ["Costruisco", "piattaforme e", "soluzioni AI."]
 export function Hero() {
   return (
     <section className="wrap relative flex min-h-svh flex-col justify-end pb-10 pt-32 sm:pb-14">
-      <MetalLogo className="pointer-events-none mb-6 aspect-[13/11] w-[min(46vw,26svh)] lg:absolute lg:right-(--edge) lg:top-[24svh] lg:mb-0 lg:w-[min(27vw,46svh)]" />
       <h1 className="h-hero" data-glass-title>
         {lines.map((line, i) => (
           <span key={line} className="block">
