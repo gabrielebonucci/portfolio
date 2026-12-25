@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"
-const CV_SIZE = 49375 // printed from docs/cv/cv.html
+const CV_SIZE = 49487 // printed from docs/cv/cv.html
 const SITE_DOMAIN = "https://www.gabrielebonucci.com"
 const WHATSAPP = "https://wa.me/393661473344"
 const CV_SERVICE = "https://cv.gabrielebonucci.com"
