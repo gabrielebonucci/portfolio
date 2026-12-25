@@ -56,7 +56,7 @@ html[data-gl="off"] .liquid-scene {
 
 /* ---------- type ---------- */
 .h-hero {
-  font-size: min(clamp(3.05rem, 10.2vw, 11rem), 19svh);
+  font-size: min(clamp(min(3.05rem, 12.9vw), 10.2vw, 11rem), 19svh);
   font-weight: 800;
   line-height: 0.93;
   letter-spacing: -0.05em;

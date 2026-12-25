@@ -185,7 +185,7 @@ async function live() {
     for (const n of needles) check(`${route} contains "${n}"`, text.includes(n))
     // The h1 as search engines read it (tags dropped, no space added): words must not run together
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
-    if (route === "/") check(`/ h1 reads "Costruisco piattaforme e soluzioni AI."`, h1 === "Costruisco piattaforme e soluzioni AI.", h1 ?? "no h1")
+    if (route === "/") check(`/ h1 reads "Tu metti l’idea. Io la faccio funzionare."`, h1 === "Tu metti l’idea. Io la faccio funzionare.", h1 ?? "no h1")
     if (route === "/" || route === "/lavori") check(`${route} does not show "${UNLISTED}"`, !text.includes(UNLISTED))
     check(`${route} has one h1`, (html.match(/<h1[\s>]/g) ?? []).length === 1)
     // A page that sets its own openGraph replaces the layout's, image included
