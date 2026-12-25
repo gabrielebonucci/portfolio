@@ -10,7 +10,7 @@ export const bio: [string, ...string[]] = [
 
 export const experience: { role: string; company: string; period: string; text: string }[] = [
   {
-    role: "Full Stack Developer",
+    role: "Coordinatore tecnico e Full Stack Developer",
     company: "Freelance",
     period: "dic 2026 - oggi",
     text: "Applicazioni web, automazioni e strumenti che usano l'AI. Collaboro con Digitale Locale.",
