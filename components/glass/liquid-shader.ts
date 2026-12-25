@@ -13,6 +13,38 @@ const float PI=3.14159265;
 
 float hash(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
 
+// Simplex noise (Ashima Arts, MIT), used only for the grain
+vec3 permute(vec3 x){return mod(((x*34.)+1.)*x,289.);}
+float snoise(vec2 v){
+  const vec4 C=vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+  vec2 i=floor(v+dot(v,C.yy)),x0=v-i+dot(i,C.xx),i1=x0.x>x0.y?vec2(1.,0.):vec2(0.,1.);
+  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod(i,289.);
+  vec3 q=permute(permute(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+  vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);m*=m;m*=m;
+  vec3 x=2.*fract(q*C.www)-1.,h=abs(x)-.5,a0=x-floor(x+.5);
+  m*=1.79284291400159-.85373472095314*(a0*a0+h*h);
+  return 130.*dot(m,vec3(a0.x*x0.x+h.x*x0.y,a0.yz*x12.xz+h.yz*x12.yw));
+}
+
+// Two grainy lights in opposite corners, after the "corners" shape of Paper Shaders' Grain Gradient (Apache-2.0)
+vec3 grain(vec2 p){
+  float w=uRes.x/uRes.y,t=.1*(uTime+7.);
+  vec2 s=vec2(p.x-w*.5,.5-p.y)/min(w,1.)*.6,o=vec2(.5);
+  vec2 move=vec2(.1+.1*sin(3.*t),.2-.1*sin(5.25*t));
+  vec2 a=smoothstep(vec2(0.),o,s+move),b=smoothstep(vec2(0.),o,1.-s);
+  float v=1.-a.x*a.y*b.x*b.y;
+  s=-s;move.y=.2-.1*cos(5.25*t);
+  a=smoothstep(vec2(0.),o,s+move);b=smoothstep(vec2(0.),o,1.-s);
+  v=1.-smoothstep(0.,1.,v-a.x*a.y*b.x*b.y);
+  vec2 g=p*uRes.y*.7;
+  float n=snoise(g*.5);
+  v+=.23*(n*snoise(g*.2)+.15)+.8*max(0.,.75*n-.4);
+  v=clamp(v-.166,0.,1.);
+  vec3 c=mix(vec3(.043,.059,.333),vec3(.150,.205,.965),smoothstep(.15,.85,clamp(v*2.,0.,1.)));
+  c=mix(c,vec3(.290,.390,1.),smoothstep(.15,.85,clamp(v*2.-1.,0.,1.)));
+  return mix(vec3(.027,.039,.200),c,smoothstep(0.,.7,clamp(v*3.,0.,1.)));
+}
+
 // Moving light under water: a few folded sine waves, no textures
 vec3 field(vec2 p,float dark){
   vec2 q=p*1.25+vec2(0.,uScroll*.55);
@@ -27,6 +59,9 @@ vec3 field(vec2 p,float dark){
   vec3 c=mix(night,blue,smoothstep(.02,.72,a));
   c=mix(c,sky,smoothstep(.62,1.,b)*smoothstep(.35,.95,a)*.62);
   c*=.80+.26*smoothstep(0.,1.,b);
+  // The first screen gets the grain; further down the calm water comes back
+  float top=uHasText*(1.-smoothstep(.25,.8,uScroll));
+  if(top>0.)c=mix(c,grain(p),top);
   return mix(c,mix(vec3(.018,.026,.130),c,.30),dark);
 }
 

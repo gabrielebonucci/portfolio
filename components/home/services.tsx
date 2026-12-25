@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react"
-import { Bot, FileText, Mail, Users } from "lucide-react"
+import { FileText, Mail, Users } from "lucide-react"
+import { AgentOrb } from "@/components/effects/agent-orb"
+import { ServiceWords } from "@/components/effects/service-words"
 
 const box = (vars: Record<string, string | number>) => vars as CSSProperties
 
@@ -20,9 +22,7 @@ function Agents() {
           <n.icon className="size-[42%]" />
         </span>
       ))}
-      <span className="milk absolute left-1/2 top-1/2 grid size-[21%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[30%] text-blue shadow-[0_24px_60px_-12px_rgb(3_5_40/.8)]">
-        <Bot className="size-1/2" strokeWidth={2} />
-      </span>
+      <AgentOrb className="absolute left-1/2 top-1/2 block aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2" />
     </div>
   )
 }
@@ -63,12 +63,13 @@ function Phones() {
 
 export function Services() {
   return (
-    <section id="cosa-faccio" aria-labelledby="cosa-faccio-titolo" className="wrap pt-32 sm:pt-48">
+    <section id="cosa-faccio" aria-labelledby="cosa-faccio-titolo" className="wrap pt-16 sm:pt-24">
       <h2 id="cosa-faccio-titolo" className="h-section lines max-w-5xl">
         <span><span>Cosa posso</span></span>
         <span><span>costruire per te.</span></span>
       </h2>
-      <div className="mt-14 grid gap-5 sm:mt-20 lg:grid-cols-2">
+      <ServiceWords className="mt-6 h-[24svh] sm:mt-8 sm:h-[38svh]" />
+      <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-2">
         <article className="lift pane glow relative grid items-center gap-10 p-7 [--r:clamp(1.75rem,3vw,2.75rem)] sm:p-12 lg:col-span-2 lg:grid-cols-[2fr_3fr]">
           <div>
             <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] font-extrabold leading-[0.97] tracking-[-0.045em]">Agenti AI e automazioni</h3>
