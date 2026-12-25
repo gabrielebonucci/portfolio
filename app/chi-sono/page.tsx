@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 const description = "Gabriele Bonucci, sviluppatore full stack freelance. Dove ho lavorato, dove ho studiato e il CV da scaricare."
 
 export const metadata: Metadata = {
-  title: "Chi sono",
+  title: "Chi sono, sviluppatore full stack a Spoleto",
   description,
   openGraph: { title: `Chi sono | ${siteConfig.name}`, description, url: `${siteConfig.url}/chi-sono`, type: "profile", images: [ogImage] },
   alternates: { canonical: `${siteConfig.url}/chi-sono` },

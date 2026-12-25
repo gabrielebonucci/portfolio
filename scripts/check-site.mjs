@@ -29,11 +29,15 @@ const WORKS = {
 }
 // Its page answers, but the home and the list never show it
 const UNLISTED = "Cruscotto Post-vendita"
+const UNLISTED_PATH = "/lavori/cruscotto-post-vendita"
 const AGENCY = ["web-hospitality", "gestionale-prenotazioni", "web-beauty"]
 const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 
 const REQUIRED = {
   "/": ["Raccontami la tua idea", "Guarda i lavori", "Regia", "Prenota Calcetto", "Gabriele Bonucci"],
+  "/servizi/software-su-misura": ["Software su misura", "Spoleto", "Regia", "Parliamone su WhatsApp"],
+  "/servizi/siti-e-app": ["Siti web e app", "Spoleto", "circa 30 siti WordPress", "Parliamone su WhatsApp"],
+  "/servizi/automazioni-ai": ["Automazioni e AI", "Barton AI", "Parliamone su WhatsApp"],
   "/servizi/prenota-calcetto": ["È online con un campo di prova e cerco il primo gestore", "Parliamone su WhatsApp"],
   "/lavori": [...Object.values(WORKS).filter((t) => t !== UNLISTED), "da GraphxStudio", "da agosto a dicembre 2026"],
   ...Object.fromEntries(
@@ -68,11 +72,13 @@ const REDIRECTS = {
   "/blog/boolflix-tmdb-react-search": "/",
   "/workbench": "/",
   "/servizi/assistente-whatsapp": "/",
-  "/servizi/automazioni": "/",
+  "/servizi/automazioni": "/servizi/automazioni-ai",
 }
 
 const results = []
 const check = (name, ok, detail = "") => results.push({ name, ok, detail })
+// Title and description of each page: two pages with the same one compete on Google
+const titles = new Map()
 // og:image URLs seen across the pages, loaded once each
 const previews = new Set()
 
@@ -188,6 +194,13 @@ async function live() {
     if (route === "/") check(`/ h1 reads "Tu metti l’idea. Io la faccio funzionare."`, h1 === "Tu metti l’idea. Io la faccio funzionare.", h1 ?? "no h1")
     if (route === "/" || route === "/lavori") check(`${route} does not show "${UNLISTED}"`, !text.includes(UNLISTED))
     check(`${route} has one h1`, (html.match(/<h1[\s>]/g) ?? []).length === 1)
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ""
+    check(`${route} has its own title`, title.length > 0 && !titles.has(title), `"${title}" is also on ${titles.get(title)}`)
+    titles.set(title, route)
+    const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1]?.replace(/\/$/, "")
+    check(`${route} has its own canonical`, canonical === (SITE_DOMAIN + route).replace(/\/$/, ""), canonical ?? "none")
+    const hidden = /<meta name="robots" content="[^"]*noindex/.test(html)
+    check(`${route} is ${route === UNLISTED_PATH ? "hidden from" : "open to"} Google`, hidden === (route === UNLISTED_PATH))
     // A page that sets its own openGraph replaces the layout's, image included
     const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]
     const ogSized = /<meta property="og:image:width" content="\d+"\/>/.test(html) && /<meta property="og:image:height" content="\d+"\/>/.test(html)
@@ -217,8 +230,9 @@ async function live() {
     const wrong = locs.filter((u) => !u.startsWith(SITE_DOMAIN))
     check("sitemap uses the custom domain", locs.length > 0 && wrong.length === 0, wrong[0] ?? "no <loc>")
     const paths = locs.map((u) => u.slice(SITE_DOMAIN.length) || "/")
-    const missing = Object.keys(REQUIRED).filter((r) => !paths.includes(r))
+    const missing = Object.keys(REQUIRED).filter((r) => r !== UNLISTED_PATH && !paths.includes(r))
     check("sitemap lists every page", missing.length === 0, missing.join(", "))
+    check("sitemap leaves out the hidden work", !paths.includes(UNLISTED_PATH))
     const moved = Object.keys(REDIRECTS).filter((r) => paths.includes(r))
     check("sitemap has no moved page", moved.length === 0, moved.join(", "))
   } catch (e) {

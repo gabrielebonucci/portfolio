@@ -9,7 +9,7 @@ import { works } from "@/lib/works"
 const description = "Software, app, giochi e video fatti da Gabriele Bonucci, sviluppatore full stack freelance."
 
 export const metadata: Metadata = {
-  title: "Lavori",
+  title: "Lavori: app, siti e software su misura",
   description,
   openGraph: { title: `Lavori | ${siteConfig.name}`, description, url: `${siteConfig.url}/lavori`, type: "website", images: [ogImage] },
   alternates: { canonical: `${siteConfig.url}/lavori` },

@@ -11,7 +11,7 @@ const nextConfig = {
     unoptimized: true,
   },
   // Blog and workbench were removed in October 2026; /projects and /introduction renamed in November 2026;
-  // two services were removed in December 2026: their addresses open the list of the current ones
+  // two services were removed in December 2026: one address opens the list of the current ones, the other the new page
   async redirects() {
     return [
       { source: "/projects", destination: "/lavori", permanent: true },
@@ -20,7 +20,7 @@ const nextConfig = {
       { source: "/blog/:slug*", destination: "/", permanent: true },
       { source: "/workbench", destination: "/", permanent: true },
       { source: "/servizi/assistente-whatsapp", destination: "/#cosa-faccio", permanent: true },
-      { source: "/servizi/automazioni", destination: "/#cosa-faccio", permanent: true },
+      { source: "/servizi/automazioni", destination: "/servizi/automazioni-ai", permanent: true },
     ]
   },
 }

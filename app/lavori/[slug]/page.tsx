@@ -11,7 +11,8 @@ import { ZoomLink } from "@/components/inner/zoom-link"
 import { services } from "@/lib/services"
 import { ogImage, siteConfig } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
-import { AGENCY_LABEL, getWork, works, type Work } from "@/lib/works"
+import { breadcrumbs } from "@/lib/structured-data"
+import { AGENCY_LABEL, getWork, works, workSeoTitle, type Work } from "@/lib/works"
 
 export const dynamicParams = false
 
@@ -26,10 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Chat apps do not show .webp previews reliably: those works use the site's card
   const shot = work.image && /\.(jpe?g|png)$/.test(work.image.src) ? work.image : undefined
   return {
-    title: work.title,
+    title: workSeoTitle(work),
+    robots: work.unlisted ? { index: false, follow: true } : undefined,
     description: work.line,
     openGraph: {
-      title: `${work.title} | ${siteConfig.name}`,
+      title: `${workSeoTitle(work)} | ${siteConfig.name}`,
       description: work.line,
       url,
       type: "article",
@@ -123,11 +125,15 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   // Own works lead to own works: the agency ones are reached from the bottom of /lavori
   const others = work.kind === "own" ? works.filter((w) => w.kind === "own" && !w.unlisted) : works.filter((w) => !w.unlisted)
   const next = others[(others.indexOf(work) + 1) % others.length]
-  const service = services.find((s) => s.workSlug === work.slug)
+  const service = services.find((s) => s.slug === work.slug)
   const tools = work.stack.filter((t) => t !== "Claude Code")
 
   return (
     <main data-work={work.slug}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs(["Lavori", "/lavori"], [work.title, `/lavori/${work.slug}`])) }}
+      />
       <Opening work={work} />
 
       <section aria-labelledby="problema" className="wrap pt-28 sm:pt-44" data-dark>
