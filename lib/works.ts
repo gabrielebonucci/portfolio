@@ -41,7 +41,7 @@ export const works: Work[] = [
     year: "2026",
     kind: "own",
     onHome: true,
-    image: { src: "/lavori/vetro/regia-1.webp", alt: "Regia con dati di esempio: i lavori in corso, il campo per dare un compito e le cose da decidere", width: 2400, height: 1500 },
+    image: { src: "/lavori/vetro/regia-2.webp", alt: "Regia con dati di esempio: la giornata, le cose che aspettano una risposta e i lavori in corso", width: 2400, height: 1500 },
     problem:
       "Seguo più progetti insieme. A un certo punto la memoria ha detto basta.",
     did: "È un'app per il mio computer, con i lavori in corso, le scadenze, le idee e le cose che aspettano un mio sì. Scrivo un compito, uno strumento AI prepara la bozza e me la ritrovo lì. Pubblicare, inviare e pagare lo faccio sempre io.",
@@ -58,7 +58,7 @@ export const works: Work[] = [
     year: "2026",
     kind: "own",
     onHome: true,
-    image: { src: "/lavori/vetro/prenota-1.webp", alt: "Prenota Calcetto: la pagina per i gestori dei campi", width: 2400, height: 1500 },
+    image: { src: "/lavori/vetro/prenota-2.webp", alt: "Prenota Calcetto: sul telefono si sceglie giorno e ora, sul computer la pagina per i gestori dei campi", width: 2400, height: 1500 },
     problem:
       "Chi gestisce un campo da calcetto prende le prenotazioni su WhatsApp. Messaggi a tutte le ore, disdette all'ultimo e quote da rincorrere.",
     did: "Il giocatore apre il link del centro, sceglie giorno e ora ed entra con Google. Paga al campo, come sempre. Il gestore vede le partite del giorno, segna chi ha pagato e gestisce gruppi fissi e chiusure. È online con un campo di prova: nessun centro la usa ancora.",
