@@ -5,7 +5,7 @@ import { ArrowUp, Check, Code2, Compass, Rocket, ShieldCheck } from "lucide-reac
 
 // The centre of the home: while you scroll, a sentence becomes a platform.
 // The section is tall, the stage inside stays still, and `p` (0 to 1) drives every piece.
-const REQUEST = "una piattaforma che manda avanti un'azienda"
+const REQUEST = "ho un'idea, la costruiamo?"
 
 const steps = [
   { title: "Mi racconti l'idea", text: "Anche in una frase. Partiamo da cosa deve succedere, non dalla tecnologia." },
