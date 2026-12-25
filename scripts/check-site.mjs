@@ -27,13 +27,15 @@ const WORKS = {
   "gestionale-prenotazioni": "Gestionale prenotazioni",
   "web-beauty": "Web Beauty",
 }
+// Its page answers, but the home and the list never show it
+const UNLISTED = "Cruscotto Post-vendita"
 const AGENCY = ["web-hospitality", "gestionale-prenotazioni", "web-beauty"]
 const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 
 const REQUIRED = {
-  "/": ["Raccontami la tua idea", "Guarda i lavori", "Regia", "Prenota Calcetto", "Cruscotto Post-vendita", "Gabriele Bonucci"],
+  "/": ["Raccontami la tua idea", "Guarda i lavori", "Regia", "Prenota Calcetto", "Gabriele Bonucci"],
   "/servizi/prenota-calcetto": ["È online con un campo di prova e cerco il primo gestore", "Parliamone su WhatsApp"],
-  "/lavori": [...Object.values(WORKS), "da GraphxStudio", "da agosto a dicembre 2026"],
+  "/lavori": [...Object.values(WORKS).filter((t) => t !== UNLISTED), "da GraphxStudio", "da agosto a dicembre 2026"],
   ...Object.fromEntries(
     Object.entries(WORKS).map(([slug, title]) => [
       `/lavori/${slug}`,
@@ -184,6 +186,7 @@ async function live() {
     // The h1 as search engines read it (tags dropped, no space added): words must not run together
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim()
     if (route === "/") check(`/ h1 reads "Costruisco piattaforme e soluzioni AI."`, h1 === "Costruisco piattaforme e soluzioni AI.", h1 ?? "no h1")
+    if (route === "/" || route === "/lavori") check(`${route} does not show "${UNLISTED}"`, !text.includes(UNLISTED))
     check(`${route} has one h1`, (html.match(/<h1[\s>]/g) ?? []).length === 1)
     // A page that sets its own openGraph replaces the layout's, image included
     const ogImage = html.match(/<meta property="og:image" content="([^"]*)"/)?.[1]

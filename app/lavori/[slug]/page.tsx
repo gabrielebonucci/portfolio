@@ -121,7 +121,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const work = getWork((await params).slug)
   if (!work) notFound()
   // Own works lead to own works: the agency ones are reached from the bottom of /lavori
-  const others = work.kind === "own" ? works.filter((w) => w.kind === "own") : works
+  const others = work.kind === "own" ? works.filter((w) => w.kind === "own" && !w.unlisted) : works.filter((w) => !w.unlisted)
   const next = others[(others.indexOf(work) + 1) % others.length]
   const service = services.find((s) => s.workSlug === work.slug)
   const tools = work.stack.filter((t) => t !== "Claude Code")

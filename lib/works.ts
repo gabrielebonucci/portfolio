@@ -13,6 +13,8 @@ export interface Work {
   kind: "own" | "agency"
   // The big sheets on the home: only the strongest ones
   onHome?: boolean
+  // Old look: the page answers at its address, but no list shows it (Gabriele, 25/12/2026)
+  unlisted?: boolean
   // Screenshot in /public, e.g. "/lavori/barton-ai.jpg"
   image?: { src: string; alt: string; width: number; height: number }
   problem: string
@@ -32,20 +34,20 @@ export interface Work {
 
 export const works: Work[] = [
   {
-    slug: "cruscotto-post-vendita",
-    tag: "Strumento AI per officine",
-    title: "Cruscotto Post-vendita",
-    line: "Trova chi ha il tagliando in scadenza e prepara il messaggio da mandargli.",
+    slug: "regia",
+    tag: "App per Windows",
+    title: "Regia",
+    line: "Tutti i miei progetti in una schermata, così la mattina so da dove partire.",
     year: "2026",
     kind: "own",
     onHome: true,
-    image: { src: "/lavori/vetro/cruscotto-1.webp", alt: "Cruscotto Post-vendita con dati di esempio: scadenze per sede e ore di officina per settimana", width: 2400, height: 1500 },
+    image: { src: "/lavori/vetro/regia-1.webp", alt: "Regia con dati di esempio: i lavori in corso, il campo per dare un compito e le cose da decidere", width: 2400, height: 1500 },
     problem:
-      "Demo per un'azienda del settore automotive. In officina c'è sempre qualcuno con il tagliando in scadenza, e a chiamarli tutti uno per uno qualcuno te lo dimentichi.",
-    did: "Carichi l'elenco clienti e il programma trova chi ha tagliando, revisione o cambio gomme in arrivo. L'AI scrive il messaggio senza vedere mai nomi e targhe: quelli li mette il programma. Prima dell'invio lo legge sempre una persona. I dati sono di esempio e l'invio è simulato.",
+      "Seguo più progetti insieme. A un certo punto la memoria ha detto basta.",
+    did: "È un'app per il mio computer, con i lavori in corso, le scadenze, le idee e le cose che aspettano un mio sì. Scrivo un compito, uno strumento AI prepara la bozza e me la ritrovo lì. Pubblicare, inviare e pagare lo faccio sempre io.",
     learned:
-      "Le date le calcola il codice, perché devono essere giuste. All'AI lascio la parte che le riesce meglio, cioè scrivere.",
-    stack: ["React", "Vite", "Node.js", "Express", "Groq", "Ollama"],
+      "Mettere tutto in vista è facile. Il difficile è scegliere la prossima cosa da fare e mettere davanti quella.",
+    stack: ["Electron", "JavaScript", "Claude Code"],
     withClaudeCode: true,
   },
   {
@@ -63,23 +65,6 @@ export const works: Work[] = [
     learned:
       "Chi gestisce un campo non ha voglia di studiare un programma. Se una cosa si può fare con un tocco in meno, va fatta con un tocco in meno.",
     stack: ["Next.js", "React", "Supabase", "Resend", "Vitest"],
-    withClaudeCode: true,
-  },
-  {
-    slug: "regia",
-    tag: "App per Windows",
-    title: "Regia",
-    line: "Tutti i miei progetti in una schermata, così la mattina so da dove partire.",
-    year: "2026",
-    kind: "own",
-    onHome: true,
-    image: { src: "/lavori/vetro/regia-1.webp", alt: "Regia con dati di esempio: i lavori in corso, il campo per dare un compito e le cose da decidere", width: 2400, height: 1500 },
-    problem:
-      "Seguo più progetti insieme. A un certo punto la memoria ha detto basta.",
-    did: "È un'app per il mio computer, con i lavori in corso, le scadenze, le idee e le cose che aspettano un mio sì. Scrivo un compito, uno strumento AI prepara la bozza e me la ritrovo lì. Pubblicare, inviare e pagare lo faccio sempre io.",
-    learned:
-      "Mettere tutto in vista è facile. Il difficile è scegliere la prossima cosa da fare e mettere davanti quella.",
-    stack: ["Electron", "JavaScript", "Claude Code"],
     withClaudeCode: true,
   },
   {
@@ -185,6 +170,23 @@ export const works: Work[] = [
     did: "Serve a prenotare online un appuntamento dal parrucchiere, in un centro estetico o in un'attività simile.",
     learned: "Chi prenota ha il telefono in mano e poco tempo. Pochi passaggi, poi basta.",
     stack: [],
+    withClaudeCode: true,
+  },
+  {
+    slug: "cruscotto-post-vendita",
+    tag: "Strumento AI per officine",
+    title: "Cruscotto Post-vendita",
+    line: "Trova chi ha il tagliando in scadenza e prepara il messaggio da mandargli.",
+    year: "2026",
+    kind: "own",
+    unlisted: true,
+    image: { src: "/lavori/vetro/cruscotto-1.webp", alt: "Cruscotto Post-vendita con dati di esempio: scadenze per sede e ore di officina per settimana", width: 2400, height: 1500 },
+    problem:
+      "Demo per un'azienda del settore automotive. In officina c'è sempre qualcuno con il tagliando in scadenza, e a chiamarli tutti uno per uno qualcuno te lo dimentichi.",
+    did: "Carichi l'elenco clienti e il programma trova chi ha tagliando, revisione o cambio gomme in arrivo. L'AI scrive il messaggio senza vedere mai nomi e targhe: quelli li mette il programma. Prima dell'invio lo legge sempre una persona. I dati sono di esempio e l'invio è simulato.",
+    learned:
+      "Le date le calcola il codice, perché devono essere giuste. All'AI lascio la parte che le riesce meglio, cioè scrivere.",
+    stack: ["React", "Vite", "Node.js", "Express", "Groq", "Ollama"],
     withClaudeCode: true,
   },
 ]

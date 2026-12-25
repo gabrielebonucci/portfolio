@@ -86,8 +86,8 @@ const others: (Service & { art: React.ReactNode })[] = [
     title: "Automazioni e AI",
     text: "Se rifai la stessa cosa ogni settimana, di solito può farla il computer. Tu controlli e dai l'ok.",
     examples: ["Messaggi ai clienti già scritti", "Dati copiati da un programma all'altro", "Risposte prese dai tuoi documenti"],
-    href: "/lavori/cruscotto-post-vendita",
-    see: "Guarda il Cruscotto per officine",
+    href: "/lavori/barton-ai",
+    see: "Guarda Barton AI, che risponde sulle ferie",
     art: <Agents />,
   },
 ]

@@ -19,9 +19,8 @@ test("services in order", () => {
 
 test("works in order, agency works have no image", () => {
   expect(works.map((w) => w.slug)).toEqual([
-    "cruscotto-post-vendita",
-    "prenota-calcetto",
     "regia",
+    "prenota-calcetto",
     "barton-ai",
     "motion-design",
     "trankiliti-fc",
@@ -29,10 +28,16 @@ test("works in order, agency works have no image", () => {
     "web-hospitality",
     "gestionale-prenotazioni",
     "web-beauty",
+    "cruscotto-post-vendita",
   ])
   for (const w of works.filter((w) => w.kind === "agency")) {
     expect(w.image ?? w.phone ?? w.video, w.slug).toBeUndefined()
   }
+})
+
+test("the home shows only the strongest works", () => {
+  expect(works.filter((w) => w.onHome).map((w) => w.slug)).toEqual(["regia", "prenota-calcetto"])
+  expect(works.filter((w) => w.unlisted).map((w) => w.slug)).toEqual(["cruscotto-post-vendita"])
 })
 
 test("own works have a screenshot or a video", () => {

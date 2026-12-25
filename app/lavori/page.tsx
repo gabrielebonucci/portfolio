@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 export default function WorksPage() {
-  const own = works.filter((w) => w.kind === "own")
+  const own = works.filter((w) => w.kind === "own" && !w.unlisted)
   const agency = works.filter((w) => w.kind === "agency")
   return (
     <main>
