@@ -49,7 +49,7 @@ export const services: Service[] = [
       { title: "Un gestionale solo tuo", text: "Clienti, lavori e scadenze nello stesso posto. Con i campi che usi tu e senza i cento che non userai mai." },
       { title: "Un programma per l'ufficio", text: "Si apre sul computer e ti dice cosa c'è da fare oggi. Come Regia, che ho fatto per me." },
       { title: "Prenotazioni e calendari", text: "Camere, campi o appuntamenti. Se un posto è preso, è preso: niente doppioni." },
-      { title: "L'idea strana che hai da anni", text: "Raccontamela. Male che va, ci facciamo due risate." },
+      { title: "L'idea che hai da anni", text: "Raccontamela. Male che va, ci facciamo due risate." },
     ],
     steps: [
       { title: "Mi fai vedere come lavori", text: "Anche il foglio Excel di cui ti vergogni. Da lì capisco cosa ti fa perdere tempo." },

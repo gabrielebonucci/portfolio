@@ -69,7 +69,7 @@ type Service = { title: string; text: string; examples: string[]; href: string; 
 const software: Service = {
   title: "Software su misura",
   text: "Se il programma che ti serve non esiste, lo costruisco. Parto da come lavori adesso e tolgo i passaggi che ti fanno perdere tempo.",
-  examples: ["Programmi per il computer dell'ufficio", "Prenotazioni, calendari e pagamenti", "Anche quell'idea strana che hai da anni"],
+  examples: ["Programmi per il computer dell'ufficio", "Prenotazioni, calendari e pagamenti", "Anche quell'idea che hai da anni"],
   href: "/servizi/software-su-misura",
   see: "Tutto sul software su misura",
 }
