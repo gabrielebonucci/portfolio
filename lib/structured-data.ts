@@ -1,3 +1,4 @@
+import type { Service } from './services'
 import { siteConfig } from './site-config'
 
 export function generateWebsiteStructuredData(url: string) {
@@ -33,5 +34,31 @@ export function generatePersonStructuredData() {
       addressRegion: 'Umbria',
       addressCountry: 'IT',
     },
+  }
+}
+
+// The path of a page, as Google shows it above the title: Home > Lavori > Regia
+export function breadcrumbs(...pages: [name: string, path: string][]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Home', ''] as const, ...pages].map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: `${siteConfig.url}${path}`,
+    })),
+  }
+}
+
+export function generateServiceStructuredData(service: Service) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.seo.description,
+    url: `${siteConfig.url}/servizi/${service.slug}`,
+    areaServed: { '@type': 'AdministrativeArea', name: 'Umbria' },
+    provider: { '@type': 'Person', name: siteConfig.name, url: siteConfig.url },
   }
 }

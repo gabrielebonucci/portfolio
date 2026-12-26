@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { services } from "@/lib/services"
 import { siteConfig } from "@/lib/site-config"
 import { WhatsAppButton } from "./whatsapp-button"
 
@@ -18,6 +19,13 @@ export function Footer() {
         </a>
       </div>
       <ul className="mt-20 flex flex-wrap gap-x-8 gap-y-1 text-lg font-medium">
+        {services.map((s) => (
+          <li key={s.slug}>
+            <Link href={`/servizi/${s.slug}`} className="inline-flex min-h-11 items-center"><span className="link">{s.name}</span></Link>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-2 flex flex-wrap gap-x-8 gap-y-1 text-lg font-medium">
         {[
           ["LinkedIn", siteConfig.linkedin],
           ["GitHub", siteConfig.github],

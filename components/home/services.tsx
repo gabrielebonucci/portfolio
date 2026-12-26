@@ -69,25 +69,25 @@ type Service = { title: string; text: string; examples: string[]; href: string; 
 const software: Service = {
   title: "Software su misura",
   text: "Se il programma che ti serve non esiste, lo costruisco. Parto da come lavori adesso e tolgo i passaggi che ti fanno perdere tempo.",
-  examples: ["Programmi per il computer dell'ufficio", "Prenotazioni, calendari e pagamenti", "Anche quell'idea strana che hai da anni"],
-  href: "/lavori/regia",
-  see: "Guarda Regia, la mia app per Windows",
+  examples: ["Programmi per il computer dell'ufficio", "Prenotazioni, calendari e pagamenti", "Anche quell'idea che hai da anni"],
+  href: "/servizi/software-su-misura",
+  see: "Tutto sul software su misura",
 }
 const others: (Service & { art: React.ReactNode })[] = [
   {
     title: "App e siti",
     text: "Si aprono dal telefono, senza installare niente. Va bene la pagina singola, va bene l'app con accesso e pagamenti.",
     examples: ["Siti e pagine per lanciare un prodotto", "App web", "Giochi da browser"],
-    href: "/lavori/prenota-calcetto",
-    see: "Guarda Prenota Calcetto",
+    href: "/servizi/siti-e-app",
+    see: "Tutto su siti e app",
     art: <Phones />,
   },
   {
     title: "Automazioni e AI",
     text: "Se rifai la stessa cosa ogni settimana, di solito può farla il computer. Tu controlli e dai l'ok.",
     examples: ["Messaggi ai clienti già scritti", "Dati copiati da un programma all'altro", "Risposte prese dai tuoi documenti"],
-    href: "/lavori/barton-ai",
-    see: "Guarda Barton AI, che risponde sulle ferie",
+    href: "/servizi/automazioni-ai",
+    see: "Tutto sulle automazioni",
     art: <Agents />,
   },
 ]

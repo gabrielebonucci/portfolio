@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Gabriele Bonucci",
   shortName: "Gabriele Bonucci",
-  title: "Gabriele Bonucci, software su misura, app e video",
+  title: "Siti, app e software su misura in Umbria | Gabriele Bonucci",
   description:
-    "Software su misura, app, siti, automazioni e video. Tu metti l'idea, io la faccio funzionare. Sviluppatore full stack freelance in Umbria.",
+    "Software su misura, app, siti, automazioni e video. Tu metti l'idea, io la faccio funzionare. Sviluppatore full stack freelance a Spoleto, in Umbria.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.gabrielebonucci.com",
   location: "Spoleto, Umbria",
   role: "Full Stack Developer",

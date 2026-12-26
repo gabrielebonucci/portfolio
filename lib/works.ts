@@ -6,6 +6,8 @@ export const AGENCY_LABEL = "Fatto in agenzia da GraphxStudio"
 export interface Work {
   slug: string
   title: string
+  // Only when title and tag together would sound odd
+  seoTitle?: string
   // One sentence for lists
   line: string
   year: string
@@ -147,6 +149,7 @@ export const works: Work[] = [
   },
   {
     slug: "gestionale-prenotazioni",
+    seoTitle: "Gestionale prenotazioni per agriturismi",
     tag: "Gestionale",
     title: "Gestionale prenotazioni",
     line: "Le prenotazioni di più agriturismi in una sola app.",
@@ -190,6 +193,11 @@ export const works: Work[] = [
     withClaudeCode: true,
   },
 ]
+
+// The title Google shows: the name alone says nothing to who has never heard it
+export function workSeoTitle(w: Work): string {
+  return w.seoTitle ?? `${w.title}, ${w.tag[0].toLowerCase()}${w.tag.slice(1)}`
+}
 
 export function getWork(slug: string): Work | undefined {
   return works.find((w) => w.slug === slug)

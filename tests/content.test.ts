@@ -12,8 +12,13 @@ test("whatsappUrl", () => {
 })
 
 test("services in order", () => {
-  expect(services.map((s) => [s.number, s.slug])).toEqual([["01", "prenota-calcetto"]])
-  for (const s of services) expect(getWork(s.workSlug)).toBeDefined()
+  expect(services.map((s) => [s.number, s.slug])).toEqual([
+    ["01", "software-su-misura"],
+    ["02", "siti-e-app"],
+    ["03", "automazioni-ai"],
+    ["04", "prenota-calcetto"],
+  ])
+  for (const s of services) for (const slug of [s.workSlug, ...(s.alsoSee ?? [])]) expect(getWork(slug), slug).toBeDefined()
   expect(getService("nope")).toBeUndefined()
 })
 
