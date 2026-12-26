@@ -51,6 +51,8 @@ export const metadata: Metadata = {
     images: [ogImage.url],
   },
   robots: { index: true, follow: true },
+  // Tells Google Search Console that the site is his: it is public, and removing it cancels the verification
+  verification: { google: "YbltS7qeohw8Hki36UVVQYRX1Pdav6NWXl6hCdsHmZY" },
   // app/favicon.ico (16-48 px) is added by Next; the manifest comes from app/manifest.ts
   icons: {
     icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
